@@ -227,6 +227,52 @@ path filter to explore. In schema mode, modified rows show e.g.
 
 ---
 
+## Data gap analysis — `make-field-catalog.sh` + `gap-analysis.html`
+
+Track, per attribute, what data you **have** and its **source**, then report
+availability against **required / static / dynamic / access tier**.
+
+```bash
+# 1. extract the attribute catalog (with required, static/dynamic, access) from the Excel
+./make-field-catalog.sh 1.3            # -> field-catalog1.3.json
+# 2. serve and open the page
+python3 -m http.server 8777
+# open http://localhost:8777/gap-analysis.html → Version 1.3 → Load
+```
+
+**Fields tab** — every attribute grouped by aspect with read-only badges
+(requiredness for the selected battery category, Static/Dynamic, access) and
+editable **Available data**, **Source**, and **Status** (Available / Partial /
+Missing / N/A; defaults from whether data is filled). Entries **autosave** to
+`localStorage`; **Export/Import** them as `gap-data<version>.json` (DB-backed
+storage can replace this later).
+
+**Report tab** — overall availability %, broken down by requiredness, behaviour
+(static vs dynamic), access tier, and aspect, plus a **required & missing** gap
+list. Export as **Print/PDF**, **CSV** (`gap-report<v>.csv`), or **JSON**
+(`gap-report<v>.json`). Battery category (EV / LMT / …) is selectable and
+recomputes the required set. See `GAP_ANALYSIS_PLAN.md` for the design.
+
+### Schema-driven variant — `gap-analysis-schema.html`
+
+Same tool, but driven by the **composed schema** instead of the Excel catalog —
+it flattens every **nested leaf field** of `composed-schema<version>.json` (deeper
+than the flat Excel list; e.g. `materials[].batteryMaterialName`). Adds a
+**Comment** column, and reports availability by **requiredness / data type /
+aspect** (static-dynamic & access aren't in the schema — use the Excel-driven
+page for those). Exports `gap-schema-data<v>.json` and `gap-schema-report<v>.{csv,json}`.
+
+```bash
+./make-composed-schema.sh 1.3          # produce composed-schema1.3.json first
+python3 -m http.server 8777            # open gap-analysis-schema.html → Load
+```
+
+Use **`gap-analysis.html`** (Excel) for compliance metadata (required per
+category, static/dynamic, access); use **`gap-analysis-schema.html`** (schema)
+for exhaustive per-field structural coverage with comments.
+
+---
+
 ## Notes & gotchas
 
 - **`java` format** is emitted as a package tree via `--output-directory`

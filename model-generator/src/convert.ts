@@ -23,46 +23,61 @@ export interface Field {
 
 type Defs = Record<string, any>;
 
-/** Resolve a raw JSON-Schema node into the normalized IR, following $ref/allOf. */
+/** Follow $ref chains (cycle-guarded) to the underlying schema node. */
+function followRef(raw: any, defs: Defs, seen: Set<string>): any {
+  let n = raw, guard = 0;
+  while (n && typeof n === 'object' && n.$ref && guard++ < 200) {
+    const name = String(n.$ref).split('/').pop()!;
+    if (seen.has(name)) return { type: 'object' };
+    seen.add(name);
+    n = defs[name];
+  }
+  return n || {};
+}
+
+/** Merge a node with all its `allOf` members (own props win on conflict). */
+function mergeView(raw: any, defs: Defs, seen: Set<string>) {
+  const n = followRef(raw, defs, new Set(seen));
+  const props: Record<string, any> = { ...(n.properties ?? {}) };
+  const required = new Set<string>(n.required ?? []);
+  let items = n.items, en = n.enum, type = n.type, format = n.format;
+  const desc: string | undefined = raw.description || raw.title || n.description || n.title;
+  for (const sub of n.allOf ?? []) {
+    const m = mergeView(sub, defs, new Set(seen));
+    for (const [k, v] of Object.entries(m.props)) if (!(k in props)) props[k] = v;
+    m.required.forEach((x) => required.add(x));
+    if (items == null) items = m.items;
+    if (en == null) en = m.enum;
+    if (!type) type = m.type;
+    if (!format) format = m.format;
+  }
+  return { props, required, items, enum: en, type, format, desc };
+}
+
+/** Resolve a raw JSON-Schema node into the normalized IR, following $ref + merging allOf. */
 export function resolve(raw: any, defs: Defs, seen: Set<string> = new Set()): Node {
   if (!raw || typeof raw !== 'object') return { k: 'any' };
+  const m = mergeView(raw, defs, seen);
+  const desc = m.desc;
 
-  if (raw.$ref) {
-    const name = String(raw.$ref).split('/').pop()!;
-    if (seen.has(name)) return { k: 'any' };
-    const target = defs[name];
-    if (!target) return { k: 'any' };
-    return resolve(target, defs, new Set([...seen, name]));
-  }
-  if (Array.isArray(raw.allOf) && raw.allOf.length === 1) {
-    const n = resolve(raw.allOf[0], defs, seen);
-    if (raw.description && !n.desc) n.desc = raw.description;
-    return n;
-  }
+  if (Array.isArray(m.enum)) return { k: 'string', enum: m.enum.map(String), desc };
 
-  const desc: string | undefined = raw.description || raw.title;
-
-  if (Array.isArray(raw.enum)) return { k: 'string', enum: raw.enum.map(String), desc };
-
-  const type = raw.type;
-  if (type === 'object' || raw.properties) {
-    const required: string[] = raw.required ?? [];
-    const props: Field[] = Object.entries(raw.properties ?? {}).map(([key, child]) => ({
+  if (Object.keys(m.props).length || m.type === 'object') {
+    const props: Field[] = Object.entries(m.props).map(([key, child]) => ({
       key,
       node: resolve(child, defs, seen),
-      required: required.includes(key),
+      required: m.required.has(key),
     }));
     return { k: 'object', props, desc };
   }
-  if (type === 'array') return { k: 'array', items: resolve(raw.items ?? {}, defs, seen), desc };
-  if (type === 'string') {
-    const f = raw.format as string | undefined;
-    if (f === 'date-time' || f === 'date') return { k: 'date', desc };
-    return { k: 'string', format: f, desc };
+  if (m.type === 'array' || m.items != null) return { k: 'array', items: resolve(m.items ?? {}, defs, seen), desc };
+  if (m.type === 'string') {
+    if (m.format === 'date-time' || m.format === 'date') return { k: 'date', desc };
+    return { k: 'string', format: m.format, desc };
   }
-  if (type === 'integer') return { k: 'number', int: true, desc };
-  if (type === 'number') return { k: 'number', desc };
-  if (type === 'boolean') return { k: 'boolean', desc };
+  if (m.type === 'integer') return { k: 'number', int: true, desc };
+  if (m.type === 'number') return { k: 'number', desc };
+  if (m.type === 'boolean') return { k: 'boolean', desc };
   return { k: 'any', desc };
 }
 

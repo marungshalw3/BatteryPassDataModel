@@ -17,11 +17,17 @@
     "zod": ">=3"
   },
   "peerDependenciesMeta": {
-    "mongoose": { "optional": true },
-    "zod": { "optional": true }
+    "mongoose": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^22.19.20",
+    "fs": "^0.0.1-security",
+    "path": "^0.12.7",
     "tsx": "^4.19.2",
     "typescript": "^5.6.0"
   }

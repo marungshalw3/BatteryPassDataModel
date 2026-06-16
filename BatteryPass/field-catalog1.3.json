@@ -1,0 +1,1807 @@
+{
+  "version": "1.3",
+  "source": "docs/1.3/2026_BatteryPass-Ready_DataAttributeLongList_v1.3.xlsx",
+  "count": 100,
+  "attributes": [
+    {
+      "id": 1,
+      "aspect": "Identifiers and product data",
+      "subCategory": "DPP Information",
+      "name": "DPP Schema version",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "(x)",
+        "LMT": "(x)",
+        "OtherIndustrial": "(x)",
+        "Stationary": "(x)"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "JTC-24 prEN_18223 (4.1.3.1 Table 1) (draft)",
+      "definition": "The reference standard the DPP instance schema refers to"
+    },
+    {
+      "id": 2,
+      "aspect": "Identifiers and product data",
+      "subCategory": "DPP Information",
+      "name": "DPP Status",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "(x)",
+        "LMT": "(x)",
+        "OtherIndustrial": "(x)",
+        "Stationary": "(x)"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "JTC-24 prEN_18223 (4.1.3.1 Table 1) (draft)",
+      "definition": "The current status of the DPP as a digital resource"
+    },
+    {
+      "id": 3,
+      "aspect": "Identifiers and product data",
+      "subCategory": "DPP Information",
+      "name": "DPP Granularity",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "(x)",
+        "LMT": "(x)",
+        "OtherIndustrial": "(x)",
+        "Stationary": "(x)"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "JTC-24 prEN_18223 (4.1.3.1 Table 1) (draft)",
+      "definition": "The required level of information with regard to product item, batch or model"
+    },
+    {
+      "id": 4,
+      "aspect": "Identifiers and product data",
+      "subCategory": "DPP Information",
+      "name": "Date-time of latest update of DPP",
+      "dataFormat": "Timestamp UTC-based",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "(x)",
+        "LMT": "(x)",
+        "OtherIndustrial": "(x)",
+        "Stationary": "(x)"
+      },
+      "behaviour": "Dynamic",
+      "access": "Public",
+      "regulationRef": "JTC-24 prEN_18223 (4.1.3.1 Table 1) (draft)",
+      "definition": "Date and time of the latest update of the battery passport"
+    },
+    {
+      "id": 5,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Identifier",
+      "name": "Unique battery passport identifier / unique DPP identifier",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "Public",
+      "regulationRef": "Art. 77(3) and (10); Art. 3(66); JTC-24 prEN_18222 (4.2) & prEN_18223 (4.1.3.1 Table 1 and 4.2) (draft)",
+      "definition": "The unique identifier of a battery passport, equivalent to the unique DPP identifier in JTC-24 draft standards"
+    },
+    {
+      "id": 6,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Identifier",
+      "name": "Unique battery identifier / unique product identifier",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Art. 77(3); Art. 3(66); JTC-24 prEN_18219, JTC-24 prEN_18222 (4.2) & prEN_18223 (4.1.3.1 Table 1)",
+      "definition": "The unique identifier of the battery item, equivalent to the unique product identifier in JTC-24 draft standards"
+    },
+    {
+      "id": 7,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Identifier",
+      "name": "Battery model identifier",
+      "dataFormat": "ID (string)",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Article 3(19); CF declaration IA (draft)",
+      "definition": "The unique identifier of the battery model."
+    },
+    {
+      "id": 8,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Identifier",
+      "name": "Battery serial number",
+      "dataFormat": "ID (string)",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Article 38(6); Annex IX, 1",
+      "definition": "Serial number of the battery including information on the battery batch"
+    },
+    {
+      "id": 9,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Identifier",
+      "name": "Unique economic operator identifier",
+      "dataFormat": "ID (string)",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "(x)",
+        "LMT": "(x)",
+        "OtherIndustrial": "(x)",
+        "Stationary": "(x)"
+      },
+      "behaviour": "Static",
+      "access": "Notified bodies, market surveillance authorities and the Commission",
+      "regulationRef": "ESPR Art. 2 (31), 12 (2); Annex XIII (1a) Annex VI Part A; Art. 3(66); Art. 77 (3) JTC-24 prEN_18219 (4.1.1.1) (draft)",
+      "definition": "The unique identifier of the economic operator"
+    },
+    {
+      "id": 10,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Identifier",
+      "name": "Unique manufacturer identifier",
+      "dataFormat": "ID (string)",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Notified bodies, market surveillance authorities and the Commission",
+      "regulationRef": "Annex VI Part A (1); Art. 38(7); ESPR Art. 2(32); ESPR Art. 12(1); ESPR Annex III",
+      "definition": "The unique identifier of the manufacturer of the battery."
+    },
+    {
+      "id": 11,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Identifier",
+      "name": "Unique facility identifier",
+      "dataFormat": "ID (string)",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "(x)",
+        "LMT": "(x)",
+        "OtherIndustrial": "(x)",
+        "Stationary": "(x)"
+      },
+      "behaviour": "Static",
+      "access": "Notified bodies, market surveillance authorities and the Commission",
+      "regulationRef": "JTC-24 prEN_18219 (3.20) (draft); JTC-24 prEN_18219 (draft); ESPR Annex III",
+      "definition": "The unique identifier of a facility"
+    },
+    {
+      "id": 12,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Product data",
+      "name": "Economic operator information",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Art. 3, 1(22)",
+      "definition": "Information related to the economic operator"
+    },
+    {
+      "id": 13,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Product data",
+      "name": "Manufacturer information",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex VI Part A (1); Art. 3, 1(33); Art. 38(7)",
+      "definition": "Information related to the manufacturer of the battery"
+    },
+    {
+      "id": 14,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Product data",
+      "name": "Manufacturing place",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1a); Annex VI, Part A(3); Labelling IA (draft)",
+      "definition": "The place of manufacture of the battery"
+    },
+    {
+      "id": 15,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Product data",
+      "name": "Manufacturing date",
+      "dataFormat": "Date[YYYY-MM]",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1a); Annex VI Part A (4); Annex VII Part B (1); Labelling IA (draft)",
+      "definition": "The date of manufacture of the battery"
+    },
+    {
+      "id": 16,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Product data",
+      "name": "Date of putting the battery into service",
+      "dataFormat": "Date[YYYY-MM]",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "o",
+        "LMT": "x",
+        "OtherIndustrial": "o",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex VII Part B (1)",
+      "definition": "The date of first use, for its intended purpose, in the European Union, of a battery, without having been previously placed on the market"
+    },
+    {
+      "id": 17,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Product data",
+      "name": "Warranty period of the battery",
+      "dataFormat": "Date[YYYY-MM]",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1m)",
+      "definition": "Commercial warranty period for the battery"
+    },
+    {
+      "id": 18,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Product data",
+      "name": "Battery category",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1a); Annex VI Part A (2)",
+      "definition": "Description of the scope of application of a battery in terms of its use according to the battery regulation"
+    },
+    {
+      "id": 19,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Product data",
+      "name": "Battery mass",
+      "dataFormat": "Decimal",
+      "unit": "g or kg",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1a); Annex VI Part A (5); Labelling IA (draft)",
+      "definition": "The mass of the battery"
+    },
+    {
+      "id": 20,
+      "aspect": "Identifiers and product data",
+      "subCategory": "Product data",
+      "name": "Battery status",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex XIII 4(c)",
+      "definition": "Current status of the battery item in its life cycle"
+    },
+    {
+      "id": 21,
+      "aspect": "Symbols, labels and documentation of conformity",
+      "subCategory": "-",
+      "name": "Separate collection symbol",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1s); Art. 13(4);  Annex VI Part B",
+      "definition": "Symbol indicating the necessity of separate collection"
+    },
+    {
+      "id": 22,
+      "aspect": "Symbols, labels and documentation of conformity",
+      "subCategory": "-",
+      "name": "Symbols for cadmium and lead",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1s) Art. 13(5);",
+      "definition": "Representation of the chemical symbol “Cd” for cadmium and “Pb” for lead contained in the battery"
+    },
+    {
+      "id": 23,
+      "aspect": "Symbols, labels and documentation of conformity",
+      "subCategory": "-",
+      "name": "Carbon footprint label",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Article 7(2) via Annex XIII (1c); Labelling IA (draft) Annex V",
+      "definition": "Label indicating the carbon footprint and carbon footprint performance class"
+    },
+    {
+      "id": 24,
+      "aspect": "Symbols, labels and documentation of conformity",
+      "subCategory": "-",
+      "name": "Extinguishing agent",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex VI Part A (9); Labelling IA (draft)",
+      "definition": "Specification of the usable extinguishing agent"
+    },
+    {
+      "id": 25,
+      "aspect": "Symbols, labels and documentation of conformity",
+      "subCategory": "-",
+      "name": "Meaning of labels and symbols",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1s);Art. 74 1(e); Labelling IA (draft)",
+      "definition": "Brief and easily understandable explanatory sentence conveying the meaning of symbols and labels used"
+    },
+    {
+      "id": 26,
+      "aspect": "Symbols, labels and documentation of conformity",
+      "subCategory": "-",
+      "name": "EU declaration of conformity",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1r); Art. 18; Annex IX",
+      "definition": "The document that declares compliance with requirements for placement on EU market"
+    },
+    {
+      "id": 27,
+      "aspect": "Symbols, labels and documentation of conformity",
+      "subCategory": "-",
+      "name": "Results of test reports proving compliance",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Notified bodies, market surveillance authorities and the Commission",
+      "regulationRef": "Annex XIII (3); Annex VIII Part A 2(h)",
+      "definition": "Test report results proving compliance with the requirements stated in the battery regulation"
+    },
+    {
+      "id": 28,
+      "aspect": "Battery carbon footprint",
+      "subCategory": "-",
+      "name": "Battery carbon footprint per Functional Unit",
+      "dataFormat": "Decimal",
+      "unit": "kgCO2eq/kWh",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1c) → Art. 7; EV CF DA (draft); CF declaration IA (draft)",
+      "definition": "The battery carbon footprint must be included as declared in terms of kg of carbon dioxide equivalent per one kWh of the total energy provided by the battery over its expected service life."
+    },
+    {
+      "id": 29,
+      "aspect": "Battery carbon footprint",
+      "subCategory": "-",
+      "name": "Contribution of raw material acquisition and pre-processing lifecycle stage",
+      "dataFormat": "Decimal",
+      "unit": "kgCO2eq/kWh",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1c) → Art. 7; Annex II (4); EV CF DA (draft); CF declaration IA (draft)",
+      "definition": "Contribution of raw material acquisition and pre-processing lifecycle stage to the battery carbon footprint"
+    },
+    {
+      "id": 30,
+      "aspect": "Battery carbon footprint",
+      "subCategory": "-",
+      "name": "Contribution of main product production lifecycle stage",
+      "dataFormat": "Decimal",
+      "unit": "kgCO2eq/kWh",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1c) → Art. 7; Annex II (4); EV CF DA (draft); CF declaration IA (draft)",
+      "definition": "Contribution of the main product production lifecycle stage to the battery carbon footprint"
+    },
+    {
+      "id": 31,
+      "aspect": "Battery carbon footprint",
+      "subCategory": "-",
+      "name": "Contribution of distribution lifecycle stage",
+      "dataFormat": "Decimal",
+      "unit": "kgCO2eq/kWh",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII 1(c) → Art. 7; Annex II (4); EV CF DA (draft); CF declaration IA (draft)",
+      "definition": "Contribution of the distribution lifecycle stage to the battery's carbon footprint"
+    },
+    {
+      "id": 32,
+      "aspect": "Battery carbon footprint",
+      "subCategory": "-",
+      "name": "Contribution of end of life and recycling lifecycle stage",
+      "dataFormat": "Decimal",
+      "unit": "kgCO2eq/kWh",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1c) → Art. 7; Annex II (4); EV CF DA (draft); CF declaration IA (draft)",
+      "definition": "Contribution of the end of life and recycling lifecycle stage to the battery's carbon footprint"
+    },
+    {
+      "id": 33,
+      "aspect": "Battery carbon footprint",
+      "subCategory": "-",
+      "name": "Carbon footprint performance class",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1c); Art. 7(2); Labelling IA (draft) Annex V",
+      "definition": "Depending on the distribution of the values in the carbon footprint declarations of batteries placed on the market, a meaningful number of classes of performance shall be identified, with category A being the best class with the lowest carbon footprint life cycle impact, to enable market differentiation"
+    },
+    {
+      "id": 34,
+      "aspect": "Battery carbon footprint",
+      "subCategory": "-",
+      "name": "Web link to public carbon footprint study",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1c); Art. 7 1(g); EV CF DA (draft)",
+      "definition": "The public version of the carbon footprint study"
+    },
+    {
+      "id": 35,
+      "aspect": "Battery carbon footprint",
+      "subCategory": "-",
+      "name": "Absolute battery carbon footprint",
+      "dataFormat": "Integer",
+      "unit": "kgCO2eq",
+      "mandatory": {
+        "EV": "o",
+        "LMT": "o",
+        "OtherIndustrial": "o",
+        "Stationary": "o"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "n.a.",
+      "definition": "Battery carbon footprint as absolute number"
+    },
+    {
+      "id": 36,
+      "aspect": "Supply chain due diligence",
+      "subCategory": "-",
+      "name": "Information of due diligence report",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Art. 52(3)",
+      "definition": "The report on the supply chain due diligence policy, risk management plan, and summary of third-party verification."
+    },
+    {
+      "id": 37,
+      "aspect": "Supply chain due diligence",
+      "subCategory": "-",
+      "name": "Third party assurances of recognised schemes",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "o",
+        "LMT": "o",
+        "OtherIndustrial": "o",
+        "Stationary": "o"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Art. 49(d)",
+      "definition": "Information on supply chain scheme assurances granted by third-party actors"
+    },
+    {
+      "id": 38,
+      "aspect": "Supply chain due diligence",
+      "subCategory": "-",
+      "name": "Supply chain indices",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "o",
+        "LMT": "o",
+        "OtherIndustrial": "o",
+        "Stationary": "o"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "n.a.",
+      "definition": "Information on relevant supply chain indices"
+    },
+    {
+      "id": 39,
+      "aspect": "Battery materials and composition",
+      "subCategory": "-",
+      "name": "Battery chemistry",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1b); Annex VI Part A (7); Labelling IA (draft)",
+      "definition": "The electrochemical composition reflecting active materials in cathode and anode, and - voluntarily - electrolyte"
+    },
+    {
+      "id": 40,
+      "aspect": "Battery materials and composition",
+      "subCategory": "-",
+      "name": "Critical raw materials",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1b); Annex VI Part A (10); Labelling IA (draft)",
+      "definition": "Critical raw materials present in a concentration of more than 0,1%, weight by weight"
+    },
+    {
+      "id": 41,
+      "aspect": "Battery materials and composition",
+      "subCategory": "-",
+      "name": "Materials used in cathode, anode and electrolyte",
+      "dataFormat": "Array (string)",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "persons with a legitimate interest and the Commission",
+      "regulationRef": "Annex XIII (2a)",
+      "definition": "Detailed composition of cathode, anode and electrolyte"
+    },
+    {
+      "id": 42,
+      "aspect": "Battery materials and composition",
+      "subCategory": "-",
+      "name": "Hazardous substances",
+      "dataFormat": "Array (string)",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1b); Annex VI Part A (8); Labelling IA (draft),  Environmental Omnibus: Draft: 2025/0397 (COD), Art. 1 (4)",
+      "definition": "Substances of very high concern in the meaning of Article 3 (1) (69) which are present in the battery, other than mercury, cadmium and lead, with a concentration equal or above 0,1%, weight on weight.’"
+    },
+    {
+      "id": 43,
+      "aspect": "Battery materials and composition",
+      "subCategory": "-",
+      "name": "Impact of substances on environment, human health, safety, persons",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1s); Art. 74 1(f)",
+      "definition": "Elaboration on the impact of substances contained in the battery on the environment, human health and the safety of persons"
+    },
+    {
+      "id": 44,
+      "aspect": "Circularity and resource efficiency",
+      "subCategory": "Circularity information",
+      "name": "Dismantling information: Manuals for the removal and the disassembly of the battery pack",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "persons with a legitimate interest and the Commission",
+      "regulationRef": "Annex XIII (2c);",
+      "definition": "Manual(s) containing information on the removal and disassembly of the battery pack"
+    },
+    {
+      "id": 45,
+      "aspect": "Circularity and resource efficiency",
+      "subCategory": "Circularity information",
+      "name": "Part numbers for components",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "persons with a legitimate interest and the Commission",
+      "regulationRef": "Annex XIII (2b)",
+      "definition": "The part numbers of components of the battery"
+    },
+    {
+      "id": 46,
+      "aspect": "Circularity and resource efficiency",
+      "subCategory": "Circularity Information",
+      "name": "Information on sources of spare parts",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "persons with a legitimate interest and the Commission",
+      "regulationRef": "Annex XIII (2b);",
+      "definition": "Information on how to contact sources of spare parts"
+    },
+    {
+      "id": 47,
+      "aspect": "Circularity and resource efficiency",
+      "subCategory": "Circularity information",
+      "name": "Safety measures",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "persons with a legitimate interest and the Commission",
+      "regulationRef": "Annex XIII (2d); Art. 74(2)",
+      "definition": "Safety measures to be taken during battery handling, including the dismantling"
+    },
+    {
+      "id": 48,
+      "aspect": "Circularity and resource efficiency",
+      "subCategory": "Recycled and renewable content",
+      "name": "Pre-consumer recycled nickel share",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1e); Art. 8(1), Art. 3, 1(51)",
+      "definition": "The share of nickel recycled from pre-consumer waste in the active materials of the battery"
+    },
+    {
+      "id": 49,
+      "aspect": "Circularity and resource efficiency",
+      "subCategory": "Recycled and renewable content",
+      "name": "Pre-consumer recycled cobalt share",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1e); Art. 8(1), Art. 3, 1(51)",
+      "definition": "The share of cobalt recycled from pre-consumer waste in the active materials of the battery"
+    },
+    {
+      "id": 50,
+      "aspect": "Circularity and resource efficiency",
+      "subCategory": "Recycled and renewable content",
+      "name": "Pre-consumer recycled lithium share",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1e); Art. 8(1), Art. 3, 1(51)",
+      "definition": "The share of lithium recycled from pre-consumer waste in the active materials of the battery"
+    },
+    {
+      "id": 51,
+      "aspect": "Circularity and resource efficiency",
+      "subCategory": "Recycled and renewable content",
+      "name": "Post-consumer recycled nickel share",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1e); Art. 8(1)",
+      "definition": "The share of nickel recycled from post-consumer waste in the active materials of the battery"
+    },
+    {
+      "id": 52,
+      "aspect": "Circularity and resource efficiency",
+      "subCategory": "Recycled and renewable content",
+      "name": "Post-consumer recycled cobalt share",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1e); Art. 8(1)",
+      "definition": "The share of cobalt recycled from post-consumer waste in the active materials of the battery"
+    },
+    {
+      "id": 53,
+      "aspect": "Circularity and resource efficiency",
+      "subCategory": "Recycled and renewable content",
+      "name": "Post-consumer recycled lithium share",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1e); Art. 8(1)",
+      "definition": "The share of lithium recycled from post-consumer waste in the active materials of the battery"
+    },
+    {
+      "id": 54,
+      "aspect": "Circularity and resource efficiency",
+      "subCategory": "Recycled and renewable content",
+      "name": "Recycled lead share",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1e); Art. 8(1)",
+      "definition": "The share of recycled lead in the active materials of the battery"
+    },
+    {
+      "id": 55,
+      "aspect": "Circularity and resource efficiency",
+      "subCategory": "Recycled and renewable content",
+      "name": "Renewable content share",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1f)",
+      "definition": "Share of renewable content in the battery"
+    },
+    {
+      "id": 56,
+      "aspect": "Circularity and resource efficiency",
+      "subCategory": "Information on role of end-users in waste prevention and information on battery collection, preparation for second life and on treatment at end of life",
+      "name": "Information on the role of end-users in contributing to waste prevention",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Art. 74(1a)",
+      "definition": "Information on how end-users can contribute to waste prevention"
+    },
+    {
+      "id": 57,
+      "aspect": "Circularity and resource efficiency",
+      "subCategory": "Information on role of end-users in waste prevention and information on battery collection, preparation for second life and on treatment at end of life",
+      "name": "Information on the role of end-users in contributing to the separate collection of waste batteries",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Art. 74(1b); Art. 64(1); Art. 64(2)",
+      "definition": "Information on how end-users can contribute to the separate collection of waste batteries"
+    },
+    {
+      "id": 58,
+      "aspect": "Circularity and resource efficiency",
+      "subCategory": "Information on role of end-users in waste prevention and information on battery collection, preparation for second life and on treatment at end of life",
+      "name": "Information on battery collection, preparation for second life and on treatment at end of life",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Art. 74(1c)",
+      "definition": "Information on the collection of waste batteries, their preparation for second life and definitive treatment at end of life"
+    },
+    {
+      "id": 59,
+      "aspect": "Performance and durability",
+      "subCategory": "Capacity, energy, and voltage",
+      "name": "Rated capacity",
+      "dataFormat": "Integer",
+      "unit": "Ah  or mAh (for LMT)",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex IV Part A (1); Annex XIII (1g); Labelling IA (draft) Annex II Part A (VI) and Part C (C, 1)",
+      "definition": "The total number of ampere-hours that can be withdrawn from a fully charged battery under reference conditions"
+    },
+    {
+      "id": 60,
+      "aspect": "Performance and durability",
+      "subCategory": "Capacity, energy, and voltage",
+      "name": "Remaining capacity",
+      "dataFormat": "Integer",
+      "unit": "Ah",
+      "mandatory": {
+        "EV": "o",
+        "LMT": "x",
+        "OtherIndustrial": "o",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex VII Part A (1)",
+      "definition": "The corresponding in-use data attribute to rated capacity"
+    },
+    {
+      "id": 61,
+      "aspect": "Performance and durability",
+      "subCategory": "Capacity, energy, and voltage",
+      "name": "Capacity fade",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex IV Part A (1); Annex IV (2)",
+      "definition": "The decrease over time and upon usage in the amount of charge that a battery can deliver at the rated voltage, with respect to the original rated capacity as declared by the manufacturer"
+    },
+    {
+      "id": 62,
+      "aspect": "Performance and durability",
+      "subCategory": "Capacity, energy, and voltage",
+      "name": "Certified usable battery energy",
+      "dataFormat": "Integer",
+      "unit": "kWh",
+      "mandatory": {
+        "EV": "o",
+        "LMT": "",
+        "OtherIndustrial": "",
+        "Stationary": ""
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "n.a.",
+      "definition": "The usable battery energy according to the procedure in the UN GTR No 22 as determined during the certification of the vehicle"
+    },
+    {
+      "id": 63,
+      "aspect": "Performance and durability",
+      "subCategory": "Capacity, energy, and voltage",
+      "name": "Remaining usable battery energy",
+      "dataFormat": "Integer",
+      "unit": "kWh",
+      "mandatory": {
+        "EV": "o",
+        "LMT": "",
+        "OtherIndustrial": "",
+        "Stationary": ""
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "n.a.",
+      "definition": "The usable battery energy at the present point in the lifetime of a battery as determined according to the procedure in the UN GTR No 22"
+    },
+    {
+      "id": 64,
+      "aspect": "Performance and durability",
+      "subCategory": "Capacity, energy, and voltage",
+      "name": "State of certified energy (SOCE)",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "",
+        "OtherIndustrial": "",
+        "Stationary": ""
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex VII Part A (EV)",
+      "definition": "The measured or on-board usable battery energy performance at a specific point in its lifetime, expressed as a percentage of the certified usable battery energy."
+    },
+    {
+      "id": 65,
+      "aspect": "Performance and durability",
+      "subCategory": "Capacity, energy, and voltage",
+      "name": "State of Charge (SoC)",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex XIII (4d); Article 3 1(27); Standardization request M/579",
+      "definition": "The available energy or charge in a battery expressed as a percentage of rated capacity as declared by the manufacturer. When the battery’s state of health is no longer equal to its initial condition, SoC refers to the maximum energy or charge that can be stored in the battery at the time of charging."
+    },
+    {
+      "id": 66,
+      "aspect": "Performance and durability",
+      "subCategory": "Capacity, energy, and voltage",
+      "name": "Minimum voltage",
+      "dataFormat": "Decimal",
+      "unit": "V",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1h)",
+      "definition": "The lower voltage limit that the safe operation of the battery is rated for"
+    },
+    {
+      "id": 67,
+      "aspect": "Performance and durability",
+      "subCategory": "Capacity, energy, and voltage",
+      "name": "Maximum voltage",
+      "dataFormat": "Decimal",
+      "unit": "V",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1h)",
+      "definition": "The upper voltage limit that the safe operation of the battery is rated for"
+    },
+    {
+      "id": 68,
+      "aspect": "Performance and durability",
+      "subCategory": "Capacity, energy, and voltage",
+      "name": "Nominal voltage",
+      "dataFormat": "Decimal",
+      "unit": "V",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1h)",
+      "definition": "The suitable approximate value of the voltage used to designate or identify the battery"
+    },
+    {
+      "id": 69,
+      "aspect": "Performance and durability",
+      "subCategory": "Power capability",
+      "name": "Original power capability",
+      "dataFormat": "Integer",
+      "unit": "W",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1i); Art. 10, Annex IV Part B (4) → measurement at 80 % SoC and 20% SoC required; Annex IV (3)",
+      "definition": "The amount of energy that a battery is capable to provide over a given period of time under reference conditions"
+    },
+    {
+      "id": 70,
+      "aspect": "Performance and durability",
+      "subCategory": "Power capability",
+      "name": "Remaining power capability",
+      "dataFormat": "Integer",
+      "unit": "W",
+      "mandatory": {
+        "EV": "o",
+        "LMT": "x",
+        "OtherIndustrial": "o",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Art. 10: Annex IV (3) (only definition of power); Annex VII Part A (2) \"where possible, remaining power capability\"; Annex IV Part B (4) --> measurement at 80 % SoC and 20% SoC required",
+      "definition": "The amount of energy that a battery is capable to provide over a given period of time under reference conditions at a distinct point in time during its usage"
+    },
+    {
+      "id": 71,
+      "aspect": "Performance and durability",
+      "subCategory": "Power capability",
+      "name": "Power fade",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex IV P(4) (\"power fade\" definition); Annex IV Part A (2) (power fade in %) Annex IV Part B (4) → measurement at 80 % SoC required;",
+      "definition": "The decrease over time and upon usage in the amount of power that a battery can deliver at the rated voltage"
+    },
+    {
+      "id": 72,
+      "aspect": "Performance and durability",
+      "subCategory": "Power capability",
+      "name": "Maximum permitted battery power",
+      "dataFormat": "Integer",
+      "unit": "W",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1i) (power limits)",
+      "definition": "The value of maximum permitted power the battery is rated for and reflects the data relevant for power limits"
+    },
+    {
+      "id": 73,
+      "aspect": "Performance and durability",
+      "subCategory": "Power capability",
+      "name": "Ratio between nominal battery power and battery energy",
+      "dataFormat": "Integer",
+      "unit": "W/Wh",
+      "mandatory": {
+        "EV": "o",
+        "LMT": "o",
+        "OtherIndustrial": "o",
+        "Stationary": "o"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex IV Part B (2)",
+      "definition": "The suitable approximate value of the power capability used to designate or identify the battery, while the battery energy is determined in reference conditions to be defined"
+    },
+    {
+      "id": 74,
+      "aspect": "Performance and durability",
+      "subCategory": "Round trip energy efficiency and self-discharge",
+      "name": "Initial round trip energy efficiency",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1n); Art. 10: Annex IV (6); Annex IV Part A (4)",
+      "definition": "The ratio of the net energy delivered by a battery during a discharge test to the total energy required to restore the initial state of charge by a standard charge (see BattReg Annex IV (6))"
+    },
+    {
+      "id": 75,
+      "aspect": "Performance and durability",
+      "subCategory": "Round trip energy efficiency and self-discharge",
+      "name": "Round trip energy efficiency at 50% of cycle life",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII 1(n); Annex IV (6)",
+      "definition": "The ratio of the net energy delivered by a battery during a discharge test to the total energy required to restore the initial state of charge by a standard charge (see BattReg Annex IV (6))"
+    },
+    {
+      "id": 76,
+      "aspect": "Performance and durability",
+      "subCategory": "Round trip energy efficiency and self-discharge",
+      "name": "Remaining round trip energy efficiency",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "",
+        "LMT": "x",
+        "OtherIndustrial": "",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Art. 10: Annex IV Part A (4); Article 14: Annex VII Part A (3); Annex IV (6)",
+      "definition": "The in-use analogy to the initial roundtrip energy the ratio of the net energy delivered by a battery during a discharge test to the total energy required to restore the initial state of charge by a standard charge"
+    },
+    {
+      "id": 77,
+      "aspect": "Performance and durability",
+      "subCategory": "Round trip energy efficiency and self-discharge",
+      "name": "Energy round trip efficiency fade",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex IV Part A (4)",
+      "definition": "The decrease of round trip energy efficiency as percentage"
+    },
+    {
+      "id": 78,
+      "aspect": "Performance and durability",
+      "subCategory": "Round trip energy efficiency and self-discharge",
+      "name": "Initial self-discharge rate",
+      "dataFormat": "Decimal",
+      "unit": "%/month",
+      "mandatory": {
+        "EV": "",
+        "LMT": "o",
+        "OtherIndustrial": "",
+        "Stationary": "o"
+      },
+      "behaviour": "Static",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "n.a.",
+      "definition": "The self-discharge-rate in an idle state of the battery in reference conditions (temperature etc.) at begin of life"
+    },
+    {
+      "id": 79,
+      "aspect": "Performance and durability",
+      "subCategory": "Round trip energy efficiency and self-discharge",
+      "name": "Current self-discharge rate",
+      "dataFormat": "Decimal",
+      "unit": "%/month",
+      "mandatory": {
+        "EV": "",
+        "LMT": "o",
+        "OtherIndustrial": "",
+        "Stationary": "o"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "n.a.",
+      "definition": "The change of the self-discharge rate in an idle state of the battery in reference conditions (temperature etc.) at aging parameter x, e.g. after a certain amount of storage time or, number of cycles"
+    },
+    {
+      "id": 80,
+      "aspect": "Performance and durability",
+      "subCategory": "Round trip energy efficiency and self-discharge",
+      "name": "Evolution of self-discharge rates",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "",
+        "LMT": "x",
+        "OtherIndustrial": "",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Art. 14: Annex VII Part A (4)",
+      "definition": "The change of self-discharge over time and usage, as percentage calculated from the initial and current self-discharge rate."
+    },
+    {
+      "id": 81,
+      "aspect": "Performance and durability",
+      "subCategory": "Internal resistance",
+      "name": "Initial internal resistance of battery cell and pack (module recommended)",
+      "dataFormat": "Integer",
+      "unit": "Ohm",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1o); Art. 10: Annex IV Part A (3) (+definition of internal resistance)",
+      "definition": "\"Quotient of change of voltage of a battery by the corresponding change in discharge current under specified conditions” (IEV 482 03 36)"
+    },
+    {
+      "id": 82,
+      "aspect": "Performance and durability",
+      "subCategory": "Internal resistance",
+      "name": "Internal resistance increase of pack (cell and module recommended)",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex IV, Part A(3)",
+      "definition": "The increase over time and upon usage of internal resistance"
+    },
+    {
+      "id": 83,
+      "aspect": "Performance and durability",
+      "subCategory": "Battery lifetime",
+      "name": "Expected lifetime in calendar years",
+      "dataFormat": "Decimal",
+      "unit": "years",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex IV, Part A(5); Annex XIII (1); Annex XIII (4a)",
+      "definition": "Expected life-time under the reference conditions for which they have been designed in terms of cycles, except for non-cycle applications, and calendar years"
+    },
+    {
+      "id": 84,
+      "aspect": "Performance and durability",
+      "subCategory": "Battery lifetime",
+      "name": "Expected lifetime: Number of charge-discharge cycles",
+      "dataFormat": "Integer",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex IV, Part A(5); Annex XIII (1); Annex XIII (4a)",
+      "definition": "Expected life-time under the reference conditions for which they have been designed in terms of cycles, except for non-cycle applications, and calendar years"
+    },
+    {
+      "id": 85,
+      "aspect": "Performance and durability",
+      "subCategory": "Battery lifetime",
+      "name": "Number of full charging and discharging cycles",
+      "dataFormat": "Integer",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex XIII (4d); Art. 14: Annex VII Part B (5)",
+      "definition": "In-use number of (full) charging and discharging cycles"
+    },
+    {
+      "id": 86,
+      "aspect": "Performance and durability",
+      "subCategory": "Battery lifetime",
+      "name": "Cycle-life reference test",
+      "dataFormat": "String",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1j)",
+      "definition": "The reference test for “Expected lifetime: Number of charge-discharge cycles”"
+    },
+    {
+      "id": 87,
+      "aspect": "Performance and durability",
+      "subCategory": "Battery lifetime",
+      "name": "C-rate of relevant cycle-life test",
+      "dataFormat": "Decimal",
+      "unit": "A/Ah",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1p)",
+      "definition": "Measurement parameter for “Expected lifetime: Number of charge-discharge cycles”: Applied charge and discharge rate in terms of rated capacity (C-rate) of relevant cycle-life reference test"
+    },
+    {
+      "id": 88,
+      "aspect": "Performance and durability",
+      "subCategory": "Battery lifetime",
+      "name": "Energy throughput",
+      "dataFormat": "Decimal",
+      "unit": "kWh",
+      "mandatory": {
+        "EV": "",
+        "LMT": "x",
+        "OtherIndustrial": "",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex VII Part B (2)",
+      "definition": "The overall sum of the energy throughput over the battery lifetime at a specific time during usage"
+    },
+    {
+      "id": 89,
+      "aspect": "Performance and durability",
+      "subCategory": "Battery lifetime",
+      "name": "Capacity throughput",
+      "dataFormat": "Decimal",
+      "unit": "Ah",
+      "mandatory": {
+        "EV": "",
+        "LMT": "x",
+        "OtherIndustrial": "",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex VII Part B (3)",
+      "definition": "The overall sum of the capacity throughput over the battery lifetime at a specific time during usage"
+    },
+    {
+      "id": 90,
+      "aspect": "Performance and durability",
+      "subCategory": "Battery lifetime",
+      "name": "Capacity threshold for exhaustion",
+      "dataFormat": "Decimal",
+      "unit": "%",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "",
+        "OtherIndustrial": "",
+        "Stationary": ""
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1k)",
+      "definition": "The percentage of SOCE, above which the battery is still considered operational as EV battery in its current life, as provided by the economic operator"
+    },
+    {
+      "id": 91,
+      "aspect": "Performance and durability",
+      "subCategory": "Temperature conditions",
+      "name": "Temperature information",
+      "dataFormat": "Integer",
+      "unit": "°C",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex XIII (4d)",
+      "definition": "Temperature information regarding operating environmental conditions"
+    },
+    {
+      "id": 92,
+      "aspect": "Performance and durability",
+      "subCategory": "Temperature conditions",
+      "name": "Temperature range idle state, lower boundary",
+      "dataFormat": "Integer",
+      "unit": "°C",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1l)",
+      "definition": "The lower boundary of the surrounding temperature range"
+    },
+    {
+      "id": 93,
+      "aspect": "Performance and durability",
+      "subCategory": "Temperature conditions",
+      "name": "Temperature range idle state, upper boundary",
+      "dataFormat": "Integer",
+      "unit": "°C",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Static",
+      "access": "Public",
+      "regulationRef": "Annex XIII (1l)",
+      "definition": "The upper boundary of the surrounding temperature range"
+    },
+    {
+      "id": 94,
+      "aspect": "Performance and durability",
+      "subCategory": "Temperature conditions",
+      "name": "Time spent in extreme temperatures above boundary",
+      "dataFormat": "Integer",
+      "unit": "Minutes",
+      "mandatory": {
+        "EV": "",
+        "LMT": "x",
+        "OtherIndustrial": "",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex VII Part B (4)",
+      "definition": "The aggregated time, in which temperatures above the upper boundary of the temperature range as defined in 'Temperature range idle state, upper boundary' are prevalent"
+    },
+    {
+      "id": 95,
+      "aspect": "Performance and durability",
+      "subCategory": "Temperature conditions",
+      "name": "Time spent in extreme temperatures below boundary",
+      "dataFormat": "Integer",
+      "unit": "Minutes",
+      "mandatory": {
+        "EV": "",
+        "LMT": "x",
+        "OtherIndustrial": "",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex VII Part B (4)",
+      "definition": "The aggregated time, in which temperatures below the lower boundary of the temperature range as defined in 'Temperature range idle state, lower boundary' are prevalent"
+    },
+    {
+      "id": 96,
+      "aspect": "Performance and durability",
+      "subCategory": "Temperature conditions",
+      "name": "Time spent charging during extreme temperatures above boundary",
+      "dataFormat": "Integer",
+      "unit": "Minutes",
+      "mandatory": {
+        "EV": "",
+        "LMT": "x",
+        "OtherIndustrial": "",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex VII Part B (4)",
+      "definition": "The aggregated time, in which the battery is charged, while temperatures above the upper boundary of the temperature range as defined in 'Temperature range idle state, upper boundary' are prevalent"
+    },
+    {
+      "id": 97,
+      "aspect": "Performance and durability",
+      "subCategory": "Temperature conditions",
+      "name": "Time spent charging during extreme temperatures below boundary",
+      "dataFormat": "Integer",
+      "unit": "Minutes",
+      "mandatory": {
+        "EV": "",
+        "LMT": "x",
+        "OtherIndustrial": "",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex VII Part B (4)",
+      "definition": "The aggregated time, in which the battery is charged, while temperatures below the lower boundary of the temperature range as defined in 'Temperature range idle state, lower boundary' are prevalent"
+    },
+    {
+      "id": 98,
+      "aspect": "Performance and durability",
+      "subCategory": "Negative events",
+      "name": "Number of deep discharge events",
+      "dataFormat": "Integer",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "o",
+        "LMT": "x",
+        "OtherIndustrial": "o",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex VII Part B (4)",
+      "definition": "The number of occasions, in which voltage has dropped below the lower operational limit as provided in the battery passport"
+    },
+    {
+      "id": 99,
+      "aspect": "Performance and durability",
+      "subCategory": "Negative events",
+      "name": "Number of overcharge events",
+      "dataFormat": "Integer",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "o",
+        "LMT": "o",
+        "OtherIndustrial": "o",
+        "Stationary": "o"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "n.a.",
+      "definition": "The number of occasions, in which voltage has increased above the upper operational limit as provided in the battery passport"
+    },
+    {
+      "id": 100,
+      "aspect": "Performance and durability",
+      "subCategory": "Negative events",
+      "name": "Information on accidents",
+      "dataFormat": "URI/URL",
+      "unit": "n.a.",
+      "mandatory": {
+        "EV": "x",
+        "LMT": "x",
+        "OtherIndustrial": "x",
+        "Stationary": "x"
+      },
+      "behaviour": "Dynamic",
+      "access": "persons with a legitimate interest",
+      "regulationRef": "Annex XIII (4d)",
+      "definition": "Information on accidents affecting the battery, including when incorporated in equipment it is powering."
+    }
+  ]
+}

@@ -189,7 +189,7 @@
         },
         "safetyMeasures": {
           "type": "object",
-          "description": "The safety measures should be provided via the instruction manual as URL linking to PDF.",
+          "description": "Safety measures and instructions should also take past negative and extreme events as well as the separate data attributes ?battery status? and ?battery composition/chemistry? into account.\n\nDIN DKE Spec 99100 chapter reference: 6.6.1.5",
           "properties": {
             "safetyInstructions": {
               "type": "string",
@@ -464,7 +464,7 @@
               },
               "labelingMeaning": {
                 "type": "object",
-                "description": "Describes a Property which contains plain text in multiple languages. This is intended exclusively for human readable strings, not for identifiers, measurement values, etc.",
+                "description": "Explanation of the meaning of all symbols and labels (including separate collection; cadmium and lead; and carbon footprint and carbon footprint performance class symbols; and symbols and labels printed on batteries or their accompanying documents but not accessible via the battery passport).",
                 "properties": {}
               },
               "labelingSubject": {
@@ -497,7 +497,7 @@
       "properties": {
         "batteryChemistry": {
           "type": "object",
-          "description": "Detailed composition, including materials used in the cathode, anode, and electrolyte.\nAll common cells have two electrodes and an electrolyte. The specific combination of materials used to make these components is called \"chemistry.\" A cell's chemistry largely determines its properties, while most variations within it are caused by additives, purification, and design elements.\n\nEUBR: Annex XIII (1b) ? Annex VI Part A (7)",
+          "description": "Composition of a product in general terms by specifying the cathode and anode active material as well as electrolyte.\n\nDIN DKE Spec 99100 chapter reference: 6.5.2",
           "properties": {
             "shortName": {
               "type": "string"
@@ -518,7 +518,7 @@
             "properties": {
               "batteryMaterialLocation": {
                 "type": "object",
-                "description": "Battery component that includes the material",
+                "description": "Battery component that relates to the material",
                 "properties": {
                   "componentName": {
                     "type": "string"
@@ -581,7 +581,7 @@
               },
               "hazardousSubstanceLocation": {
                 "type": "object",
-                "description": "Battery component that includes the material",
+                "description": "Hazardous substances (No. 19-23): Location on a (sub-)component-level of all hazardous substances (as ?any substance that poses a threat to human health and the environment?). Suggested via a unique identifier or nomenclature.",
                 "properties": {
                   "componentName": {
                     "type": "string"
@@ -621,7 +621,7 @@
       "properties": {
         "batteryTechnicalProperties": {
           "type": "object",
-          "description": "Covers all Capability related data attributes",
+          "description": "This property covers all perfromance related properties",
           "properties": {
             "originalPowerCapability": {
               "type": "array",
@@ -762,7 +762,7 @@
         },
         "batteryCondition": {
           "type": "object",
-          "description": "Covers all battery lifetime relevant properties",
+          "description": "'- Expected battery lifetime expressed in cycles, and reference test used.\n- Their expected life-time under the reference conditions for which they have been designed in terms of cycles, except for non-cycle applications, and calendar years.",
           "properties": {
             "energyThroughput": {
               "type": "object",
@@ -782,7 +782,7 @@
             },
             "capacityThroughput": {
               "type": "object",
-              "description": "Capacity throughput.",
+              "description": "The data attribute should be reported as measured for further potential processing. In addition, the normalisation by capacity may add a further useful value that ensures comparability among battery sizes.\n\nDIN DKE Spec 99100 chapter reference: 6.7.6.8",
               "properties": {
                 "capacityThroughputValue": {
                   "type": "number"
@@ -798,7 +798,7 @@
             },
             "numberOfFullCycles": {
               "type": "object",
-              "description": "- Information and data as a result of its use, including the number of charging and discharging cycles.",
+              "description": "Number of (full) charging and discharging cycles.\n\nDIN DKE Spec 99100 chapter reference: 6.7.6.4",
               "properties": {
                 "numberOfFullCyclesValue": {
                   "type": "number"
@@ -929,6 +929,9 @@
                 "remainingPowerCapabilityValue": {
                   "type": "object",
                   "properties": {
+                    "rPCLastUpdated": {
+                      "type": "string"
+                    },
                     "atSoC": {
                       "type": "number"
                     },
@@ -937,6 +940,7 @@
                     }
                   },
                   "required": [
+                    "rPCLastUpdated",
                     "atSoC",
                     "powerCapabilityAt"
                   ]

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Battery Passport — Schema Data Gap Analysis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;450;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f5f2; --surface:#ffffff; --surface2:#f1efe9; --surface3:#ebe9e2;
+    --border:#e5e2db; --border2:#d6d2c8; --line:#ece9e2;
+    --ink:#1c1c19; --ink2:#45443e; --muted:#73716a; --faint:#a09e94;
+    --brand:#0e5c4f; --brand2:#0a463c; --brand-soft:#e6efec; --brand-line:#cadfd9;
+    --ok:#1a7f4b; --ok-soft:#e9f3ec; --part:#8a5a12; --part-soft:#f4ecdb; --miss:#a8341f; --miss-soft:#f6e8e3; --na:#76746d; --na-soft:#edebe5;
+    --sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sh:0 1px 2px rgba(28,28,25,.04),0 1px 3px rgba(28,28,25,.05);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.5;
+    -webkit-font-smoothing:antialiased;font-feature-settings:"cv05","ss01";}
+  .tnum{font-variant-numeric:tabular-nums;}
+  /* ---- header ---- */
+  header{background:var(--surface);border-bottom:1px solid var(--border);}
+  header::before{content:"";display:block;height:2px;background:var(--brand);}
+  .hbar{padding:16px 28px;display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;}
+  .mark{width:30px;height:30px;border-radius:7px;background:var(--brand);display:grid;place-items:center;flex:none;margin-top:2px;}
+  .mark span{display:block;width:13px;height:8px;border:2px solid #eaf4f1;border-radius:2px;position:relative;}
+  .mark span::after{content:"";position:absolute;right:-4px;top:1px;width:2px;height:4px;background:#eaf4f1;border-radius:0 1px 1px 0;}
+  .eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+  .wordmark{font-size:19px;font-weight:600;letter-spacing:-.01em;margin-top:1px;}
+  .readout{font-family:var(--mono);font-size:11px;color:var(--ink2);background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:5px 10px;display:inline-flex;gap:8px;align-items:center;}
+  .readout .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);}
+  .tabs{margin-left:auto;display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:3px;}
+  .tab{font-size:12.5px;font-weight:500;padding:6px 16px;border-radius:6px;cursor:pointer;color:var(--muted);}
+  .tab.active{background:var(--surface);color:var(--ink);box-shadow:var(--sh);}
+  .controls{padding:0 28px 16px;display:flex;gap:9px;align-items:center;flex-wrap:wrap;}
+  .lbl-i{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--faint);}
+  input[type=text],select{font-family:var(--sans);font-size:12.5px;background:var(--surface);border:1px solid var(--border2);color:var(--ink);border-radius:7px;padding:7px 10px;transition:.12s;}
+  input.v{width:58px;font-family:var(--mono);}
+  input[type=text]:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft);}
+  input[type=file]{font-size:11px;color:var(--muted);max-width:190px;}
+  input[type=file]::file-selector-button{font-family:var(--sans);background:var(--surface2);color:var(--ink);border:1px solid var(--border2);border-radius:6px;padding:6px 10px;margin-right:8px;cursor:pointer;}
+  button{font-family:var(--sans);font-weight:600;font-size:12.5px;background:var(--brand);color:#fff;border:1px solid var(--brand);border-radius:7px;padding:8px 14px;cursor:pointer;transition:.12s;}
+  button:hover{background:var(--brand2);}
+  button.ghost{background:var(--surface);color:var(--ink2);border:1px solid var(--border2);}
+  button.ghost:hover{border-color:var(--ink2);color:var(--ink);}
+  main{padding:22px 28px 64px;max-width:1480px;margin:0 auto;}
+  .note{font-size:12.5px;color:var(--ink2);margin:0 0 18px;padding:11px 14px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:8px;box-shadow:var(--sh);}
+  .note.err{border-left-color:var(--miss);color:#8a2c1a;}
+  code{font-family:var(--mono);background:var(--surface2);padding:1px 5px;border-radius:4px;font-size:.92em;color:var(--brand2);}
+  /* ---- filters ---- */
+  .filters{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:14px;}
+  .filters input[type=text]{flex:1;min-width:200px;}
+  .filters label{font-size:12px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer;}
+  input[type=checkbox]{accent-color:var(--brand);}
+  /* ---- badges ---- */
+  .badge{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:2.5px 7px;border-radius:4px;white-space:nowrap;border:1px solid transparent;}
+  .b-req{background:var(--brand-soft);color:var(--brand2);border-color:var(--brand-line);}
+  .b-opt{background:var(--surface2);color:var(--muted);border-color:var(--border2);}
+  .b-scalar{background:var(--surface2);color:var(--ink2);border-color:var(--border);}
+  .b-struct{background:#eef1f4;color:#3b4a60;border-color:#dde3ea;}
+  /* ---- table ---- */
+  .grid{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--sh);}
+  table{width:100%;border-collapse:collapse;}
+  thead th{position:sticky;top:0;background:var(--surface2);text-align:left;font-family:var(--mono);font-size:9.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:10px 13px;border-bottom:1px solid var(--border2);z-index:4;}
+  td{padding:9px 13px;border-top:1px solid var(--line);vertical-align:top;}
+  tbody tr:not(.aspect-row):hover{background:#faf9f6;}
+  .aspect-row td{background:var(--surface2);font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.11em;color:var(--brand2);font-weight:600;border-top:1px solid var(--border2);padding:10px 13px;box-shadow:inset 3px 0 0 var(--brand);}
+  .aspect-row .sub{color:var(--faint);font-weight:400;}
+  .path{font-family:var(--mono);font-size:12px;line-height:1.45;word-break:break-word;}
+  .path .leaf{color:var(--ink);font-weight:500;} .path .dim{color:var(--faint);}
+  td.field input{width:100%;}
+  select.st{font-weight:600;border-radius:6px;}
+  select.st-Available{color:var(--ok);border-color:#bfdcc9;}
+  select.st-Partial{color:var(--part);border-color:#e3d2ac;}
+  select.st-Missing{color:var(--miss);border-color:#e3bdb2;}
+  select.st-NA{color:var(--na);}
+  /* ---- report ---- */
+  .hero{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--brand);border-radius:10px;padding:22px 26px;margin-bottom:14px;display:flex;gap:40px;align-items:center;flex-wrap:wrap;box-shadow:var(--sh);}
+  .kpi{display:flex;flex-direction:column;gap:3px;min-width:180px;}
+  .kpi-num{font-size:62px;font-weight:600;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;}
+  .kpi-num small{font-size:26px;color:var(--muted);font-weight:500;}
+  .kpi-cap{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;}
+  .cov{flex:1;min-width:260px;}
+  .cov-bar{height:10px;background:var(--surface3);border:1px solid var(--border);border-radius:3px;overflow:hidden;display:flex;}
+  .cov-bar .s-ok{background:var(--ok);} .cov-bar .s-part{background:var(--part);} .cov-bar .s-miss{background:var(--miss);opacity:.4;}
+  .cov-leg{display:flex;gap:18px;margin-top:11px;font-family:var(--mono);font-size:11px;color:var(--muted);flex-wrap:wrap;}
+  .cov-leg b{color:var(--ink);font-weight:600;}
+  .cov-leg .k{display:inline-flex;align-items:center;gap:6px;}
+  .cov-leg .sw{width:8px;height:8px;border-radius:2px;}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:11px;margin-bottom:16px;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:14px 16px;box-shadow:var(--sh);}
+  .card .big{font-size:30px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;}
+  .card .lbl{font-family:var(--mono);color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-top:7px;}
+  .card.ok .big{color:var(--ok)} .card.part .big{color:var(--part)} .card.miss .big{color:var(--miss)} .card.gap .big{color:var(--brand)}
+  .sec{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:13px;box-shadow:var(--sh);}
+  .sec h3{margin:0 0 14px;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink2);display:flex;align-items:center;gap:8px;}
+  .sec h3::before{content:"";width:6px;height:6px;background:var(--brand);border-radius:1px;}
+  .bar{display:flex;align-items:center;gap:14px;margin:8px 0;}
+  .bar .lab{width:240px;font-family:var(--mono);font-size:11.5px;color:var(--ink2);}
+  .bar .track{flex:1;height:14px;background:var(--surface3);border:1px solid var(--border);border-radius:3px;overflow:hidden;display:flex;}
+  .bar .seg-ok{background:var(--ok);} .bar .seg-part{background:var(--part);} .bar .seg-miss{background:var(--miss);opacity:.32;}
+  .bar .track>div{transition:width .6s ease;}
+  .bar .pct{width:158px;text-align:right;font-family:var(--mono);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;}
+  .gaplist td{font-family:var(--mono);font-size:11.5px;} .gaplist th{position:static;}
+  .hidden{display:none;}
+  @media print{
+    header .controls,.filters,.tabs,#fieldsView,.no-print{display:none !important;}
+    body{background:#fff;} header::before{background:#333;} .grid,.card,.sec,.hero{box-shadow:none;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="hbar">
+    <div class="mark"><span></span></div>
+    <div>
+      <div class="eyebrow">EU Battery Passport · Data Governance</div>
+      <div class="wordmark">Schema Data Gap Analysis</div>
+    </div>
+    <span class="readout" id="readout"><span class="dot"></span>No catalog loaded</span>
+    <div class="tabs"><div class="tab active" id="tabFields">Fields</div><div class="tab" id="tabReport">Report</div></div>
+  </div>
+  <div class="controls">
+    <span class="lbl-i">Version</span><input id="ver" class="v" type="text" value="1.3" />
+    <button id="load">Load</button>
+    <span class="lbl-i" style="margin-left:6px">Schema file</span>
+    <input id="file" type="file" accept=".json" />
+    <button id="export" class="ghost">Export data</button>
+    <input id="import" type="file" accept=".json" style="display:none" />
+    <button id="importBtn" class="ghost">Import data</button>
+  </div>
+</header>
+<main>
+  <div id="status" class="note">Enter a <b>version</b> and select <b>Load</b> to read <code>composed-schema&lt;version&gt;.json</code> from this directory (serve it with <code>python3 -m http.server</code>), or choose the file manually. Fields are flattened from the composed schema — every nested leaf path.</div>
+
+  <div id="fieldsView">
+    <div class="filters">
+      <input id="q" type="text" placeholder="Search field path…" />
+      <select id="fReq"><option value="">All requiredness</option><option>Required</option><option>Optional</option></select>
+      <select id="fType"><option value="">All types</option></select>
+      <select id="fStatus"><option value="">All status</option><option>Available</option><option>Partial</option><option>Missing</option><option>N/A</option></select>
+      <label><input type="checkbox" id="onlyGaps" /> Required gaps only</label>
+    </div>
+    <div class="grid"><table id="tbl"><tbody></tbody></table></div>
+  </div>
+
+  <div id="reportView" class="hidden">
+    <div class="controls no-print" style="padding:0;margin:0 0 16px">
+      <button id="prtBtn" class="ghost">Print / PDF</button>
+      <button id="csvBtn" class="ghost">Export CSV</button>
+      <button id="jsonBtn" class="ghost">Export JSON</button>
+    </div>
+    <div id="report"></div>
+  </div>
+</main>
+
+<script>
+const $=(id)=>document.getElementById(id);
+const STATUSES=['Available','Partial','Missing','N/A'];
+let FIELDS=[], VER='1.3', ENTRIES={};
+
+function key(){return `gap-schema-data-${VER}`;}
+function load(){ try{ const j=JSON.parse(localStorage.getItem(key())||'{}'); ENTRIES=j.entries||{}; }catch(e){ENTRIES={};} }
+let saveT; function save(){ clearTimeout(saveT); saveT=setTimeout(()=>{
+  localStorage.setItem(key(), JSON.stringify({version:VER,updatedAt:new Date().toISOString(),entries:ENTRIES})); },250); }
+
+/* ---------- flatten composed schema ---------- */
+function flatten(schema){
+  const defs=schema.$defs||schema.definitions||{};
+  const out=[];
+  function followRef(n,seen){ let g=0; while(n&&n.$ref&&g++<200){ const nm=String(n.$ref).split('/').pop(); if(seen.has(nm))return{type:'object'}; seen.add(nm); n=defs[nm]; } return n||{}; }
+  // Merge own properties with every allOf member (proper JSON-Schema composition).
+  function merged(node,seen){
+    const n=followRef(node,new Set(seen));
+    let props=Object.assign({},n.properties||{}), req=new Set(n.required||[]), items=n.items, en=n.enum, typ=n.type, fmt=n.format;
+    for(const sub of (n.allOf||[])){ const m=merged(sub,new Set(seen));
+      Object.assign(props,m.props); m.req.forEach(x=>req.add(x));
+      if(items==null)items=m.items; if(en==null)en=m.enum; if(!typ)typ=m.type; if(!fmt)fmt=m.format; }
+    return {props,req,items,enum:en,type:typ,format:fmt};
+  }
+  function walk(node,pre,req,seen){
+    const m=merged(node,seen);
+    if(m.enum){ out.push({path:pre,type:'enum',required:req}); return; }
+    if(Object.keys(m.props).length){ for(const k of Object.keys(m.props)) walk(m.props[k], pre?pre+'.'+k:k, m.req.has(k), seen); return; }
+    if(m.type==='array'||m.items!=null){ walk(m.items||{}, pre+'[]', req, seen); return; }
+    out.push({path:pre,type:fmtType(m),required:req});
+  }
+  const rootReq=new Set(schema.required||[]);
+  for(const asp of Object.keys(schema.properties||{})) walk(schema.properties[asp], asp, rootReq.has(asp), new Set());
+  return out;
+}
+function fmtType(n){ if(n.format==='date-time'||n.format==='date')return 'date'; if(n.format==='uri')return 'uri'; return n.type||'any'; }
+function isStruct(t){ return t==='object'||t==='array'; }
+function aspectOf(p){ return p.split('.')[0].replace(/\[\]$/,''); }
+function reqOf(a){ return a.required?'Required':'Optional'; }
+function entry(id){ return ENTRIES[id] || (ENTRIES[id]={available:'',source:'',comment:'',status:''}); }
+function statusOf(id){ const e=entry(id); if(e.status)return e.status; return e.available&&e.available.trim()?'Available':'Missing'; }
+
+/* ---------- fields table ---------- */
+function renderFields(){
+  const q=$('q').value.trim().toLowerCase(),fr=$('fReq').value,ft=$('fType').value,fs=$('fStatus').value,og=$('onlyGaps').checked;
+  const rows=FIELDS.filter(a=>{
+    if(q&&!a.path.toLowerCase().includes(q))return false;
+    if(fr&&reqOf(a)!==fr)return false;
+    if(ft&&a.type!==ft)return false;
+    const st=statusOf(a.path); if(fs&&st!==fs)return false;
+    if(og&&!(a.required&&['Missing','Partial'].includes(st)))return false;
+    return true;
+  });
+  const byAspect=new Map();
+  for(const a of rows){ if(!byAspect.has(aspectOf(a.path)))byAspect.set(aspectOf(a.path),[]); byAspect.get(aspectOf(a.path)).push(a); }
+  let h=`<thead><tr><th style="width:24%">Field</th><th>Type</th><th>Req</th><th style="width:20%">Available data</th><th style="width:13%">Source</th><th style="width:18%">Comment</th><th>Status</th></tr></thead><tbody>`;
+  if(rows.length===0) h+=`<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:36px;font-family:var(--mono)">No fields match the filters.</td></tr>`;
+  for(const [aspect,list] of [...byAspect.entries()]){
+    h+=`<tr class="aspect-row"><td colspan="7">${aspect} <span class="sub">· ${list.length}</span></td></tr>`;
+    for(const a of list){
+      const rel=a.path.slice(aspect.length).replace(/^\./,''), e=entry(a.path), st=statusOf(a.path), r=reqOf(a);
+      const segs=esc(rel).replace(/([.[\]]+)/g,'<span class="dim">$1</span>');
+      h+=`<tr data-id="${esc(a.path)}">
+        <td class="path"><span class="leaf">${segs||'(root)'}</span></td>
+        <td><span class="badge ${isStruct(a.type)?'b-struct':'b-scalar'}">${a.type}</span></td>
+        <td><span class="badge ${a.required?'b-req':'b-opt'}">${r}</span></td>
+        <td class="field"><input data-f="available" type="text" value="${esc(e.available)}" placeholder="value / reference…"/></td>
+        <td class="field"><input data-f="source" type="text" value="${esc(e.source)}" placeholder="system / doc…"/></td>
+        <td class="field"><input data-f="comment" type="text" value="${esc(e.comment)}" placeholder="note…"/></td>
+        <td><select class="st st-${st.replace('/','')}" data-f="status">${STATUSES.map(s=>`<option ${s===st?'selected':''}>${s}</option>`).join('')}</select></td>
+      </tr>`;
+    }
+  }
+  $('tbl').innerHTML=h+'</tbody>';
+}
+function esc(s){return (s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+$('tbl').addEventListener('input',e=>{
+  const tr=e.target.closest('tr[data-id]'); if(!tr)return;
+  const id=tr.dataset.id,f=e.target.dataset.f,e0=entry(id);
+  if(f==='available'){ e0.available=e.target.value;
+    if(e0.status===''||e0.status==='Missing'){ e0.status=e0.available.trim()?'Available':'Missing'; const sel=tr.querySelector('select'); sel.value=e0.status; sel.className='st st-'+e0.status.replace('/',''); } }
+  else if(f==='source'){ e0.source=e.target.value; }
+  else if(f==='comment'){ e0.comment=e.target.value; }
+  else if(f==='status'){ e0.status=e.target.value; e.target.className='st st-'+e0.status.replace('/',''); }
+  save();
+});
+
+/* ---------- report ---------- */
+function bucket(){ return {Available:0,Partial:0,Missing:0,'N/A':0,total:0}; }
+function add(b,st){ b[st]++; b.total++; }
+function pct(b){ const d=b.total-b['N/A']; return d?Math.round(100*b.Available/d):0; }
+function barRow(label,b){ const d=b.total-b['N/A']||1,w=x=>`${100*x/d}%`;
+  return `<div class="bar"><div class="lab">${label}</div><div class="track"><div class="seg-ok" style="width:${w(b.Available)}"></div><div class="seg-part" style="width:${w(b.Partial)}"></div><div class="seg-miss" style="width:${w(b.Missing)}"></div></div><div class="pct">${pct(b)}% · ${b.Available}/${d}${b['N/A']?` (+${b['N/A']} n/a)`:''}</div></div>`; }
+function group(fn){ const m=new Map(); for(const a of FIELDS){ const k=fn(a); if(!m.has(k))m.set(k,bucket()); add(m.get(k),statusOf(a.path)); } return m; }
+function computeReport(){ const overall=bucket(); for(const a of FIELDS) add(overall,statusOf(a.path));
+  return { overall, byReq:group(reqOf), byType:group(a=>a.type), byAspect:group(a=>aspectOf(a.path)),
+    gaps:FIELDS.filter(a=>a.required&&['Missing','Partial'].includes(statusOf(a.path))) }; }
+function renderReport(){
+  if(!FIELDS.length){ $('report').innerHTML=''; return; }
+  const R=computeReport(),o=R.overall,denom=o.total-o['N/A'],p=pct(o);
+  const order=(m,keys)=>keys.filter(k=>m.has(k)).map(k=>[k,m.get(k)]).concat([...m.entries()].filter(([k])=>!keys.includes(k)));
+  const w=x=>`${100*x/(denom||1)}%`;
+  let h=`<div class="hero">
+    <div class="kpi"><div class="kpi-num tnum">${p}<small>%</small></div><div class="kpi-cap">Field availability · v${VER}</div></div>
+    <div class="cov">
+      <div class="cov-bar"><span class="s-ok" style="width:${w(o.Available)}"></span><span class="s-part" style="width:${w(o.Partial)}"></span><span class="s-miss" style="width:${w(o.Missing)}"></span></div>
+      <div class="cov-leg">
+        <span class="k"><span class="sw" style="background:var(--ok)"></span><b>${o.Available}</b> available</span>
+        <span class="k"><span class="sw" style="background:var(--part)"></span><b>${o.Partial}</b> partial</span>
+        <span class="k"><span class="sw" style="background:var(--miss);opacity:.4"></span><b>${o.Missing}</b> missing</span>
+        <span class="k">of <b>${denom}</b> applicable · ${o['N/A']} n/a</span>
+      </div>
+    </div></div>`;
+  h+=`<div class="cards">
+    <div class="card ok"><div class="big tnum">${o.Available}</div><div class="lbl">Available</div></div>
+    <div class="card part"><div class="big tnum">${o.Partial}</div><div class="lbl">Partial</div></div>
+    <div class="card miss"><div class="big tnum">${o.Missing}</div><div class="lbl">Missing</div></div>
+    <div class="card gap"><div class="big tnum">${R.gaps.length}</div><div class="lbl">Required gaps</div></div>
+    <div class="card"><div class="big tnum">${FIELDS.length}</div><div class="lbl">Total fields</div></div></div>`;
+  const sec=(t,m,keys)=>{ let s=`<div class="sec"><h3>${t}</h3>`; for(const [k,b] of order(m,keys)) s+=barRow(k,b); return s+'</div>'; };
+  h+=sec('Availability by requiredness',R.byReq,['Required','Optional']);
+  h+=sec('Availability by data type',R.byType,[]);
+  h+=sec('Availability by aspect',R.byAspect,[]);
+  h+=`<div class="sec gaplist"><h3>Required &amp; missing — ${R.gaps.length}</h3>`;
+  if(R.gaps.length===0) h+=`<div style="font-family:var(--mono);color:var(--muted);font-size:12px">No required fields are missing.</div>`;
+  else { h+=`<table><thead><tr><th>Aspect</th><th>Field</th><th>Type</th><th>Status</th><th>Comment</th></tr></thead><tbody>`;
+    for(const a of R.gaps){ const e=entry(a.path); h+=`<tr><td>${esc(aspectOf(a.path))}</td><td>${esc(a.path.slice(aspectOf(a.path).length).replace(/^\./,''))}</td><td>${a.type}</td><td>${statusOf(a.path)}</td><td>${esc(e.comment||'')}</td></tr>`; }
+    h+='</tbody></table>'; }
+  $('report').innerHTML=h+'</div>';
+}
+
+/* ---------- exports ---------- */
+function dl(name,text,type){ const b=new Blob([text],{type}),u=URL.createObjectURL(b),a=document.createElement('a'); a.href=u;a.download=name;a.click();URL.revokeObjectURL(u); }
+function exportData(){ dl(`gap-schema-data${VER}.json`, JSON.stringify({version:VER,updatedAt:new Date().toISOString(),entries:ENTRIES},null,2),'application/json'); }
+function exportCSV(){ const head=['path','aspect','type','requiredness','status','available','source','comment'],q=s=>`"${String(s==null?'':s).replace(/"/g,'""')}"`;
+  const lines=[head.join(',')];
+  for(const a of FIELDS){ const e=entry(a.path); lines.push([a.path,aspectOf(a.path),a.type,reqOf(a),statusOf(a.path),e.available,e.source,e.comment].map(q).join(',')); }
+  dl(`gap-schema-report${VER}.csv`, lines.join('\n'),'text/csv'); }
+function exportJSON(){ const R=computeReport();
+  const summary=m=>Object.fromEntries([...m.entries()].map(([k,b])=>[k,{available:b.Available,partial:b.Partial,missing:b.Missing,na:b['N/A'],total:b.total,coveragePct:pct(b)}]));
+  dl(`gap-schema-report${VER}.json`, JSON.stringify({version:VER,generatedAt:new Date().toISOString(),
+    overall:summary(new Map([['all',R.overall]])).all,byRequiredness:summary(R.byReq),byType:summary(R.byType),byAspect:summary(R.byAspect),
+    requiredGaps:R.gaps.map(a=>({path:a.path,type:a.type,status:statusOf(a.path),comment:entry(a.path).comment||''})),entries:ENTRIES},null,2),'application/json'); }
+
+/* ---------- wiring ---------- */
+function setSchema(schema){ FIELDS=flatten(schema); load();
+  const types=[...new Set(FIELDS.map(f=>f.type))].sort();
+  $('fType').innerHTML='<option value="">All types</option>'+types.map(t=>`<option>${t}</option>`).join('');
+  $('status').className='note'; $('status').innerHTML=`Flattened <b>${FIELDS.length}</b> fields from composed-schema v${VER}. Entries autosave locally.`;
+  $('readout').innerHTML=`<span class="dot"></span>v${VER} · ${FIELDS.length} fields`;
+  renderFields(); renderReport(); }
+async function loadByVersion(){ VER=$('ver').value.trim(); $('status').textContent=`Loading composed-schema${VER}.json…`;
+  try{ const r=await fetch(`composed-schema${VER}.json`); if(!r.ok)throw 0; setSchema(await r.json()); }
+  catch(e){ $('status').className='note err'; $('status').innerHTML=`Could not fetch <code>composed-schema${VER}.json</code> (browsers block file:// fetches). Run <code>python3 -m http.server</code>, or choose the file manually.`; } }
+$('load').addEventListener('click',loadByVersion);
+$('file').addEventListener('change',()=>{const f=$('file').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{VER=$('ver').value.trim();setSchema(JSON.parse(r.result));}catch(e){$('status').className='note err';$('status').textContent='Invalid schema JSON.';}};r.readAsText(f);});
+$('export').addEventListener('click',exportData);
+$('importBtn').addEventListener('click',()=>$('import').click());
+$('import').addEventListener('change',()=>{const f=$('import').files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);ENTRIES=j.entries||{};save();renderFields();renderReport();$('status').className='note';$('status').textContent='Imported saved entries.';}catch(e){$('status').className='note err';$('status').textContent='Invalid data JSON.';}};r.readAsText(f);});
+for(const id of ['q','fReq','fType','fStatus','onlyGaps']) $(id).addEventListener('input',renderFields);
+$('tabFields').addEventListener('click',()=>{$('tabFields').classList.add('active');$('tabReport').classList.remove('active');$('fieldsView').classList.remove('hidden');$('reportView').classList.add('hidden');});
+$('tabReport').addEventListener('click',()=>{$('tabReport').classList.add('active');$('tabFields').classList.remove('active');$('reportView').classList.remove('hidden');$('fieldsView').classList.add('hidden');renderReport();});
+$('prtBtn').addEventListener('click',()=>window.print());
+$('csvBtn').addEventListener('click',exportCSV);
+$('jsonBtn').addEventListener('click',exportJSON);
+</script>
+</body>
+</html>
