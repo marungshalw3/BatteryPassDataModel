@@ -1,0 +1,821 @@
+{
+  "$comment": "AUTO-GENERATED from v3.0.0/Industrial_registry_minimum_requirements_3.0.0.json — do not edit by hand.",
+  "source": "v3.0.0/Industrial_registry_minimum_requirements_3.0.0.json",
+  "model": "BatteryPassport",
+  "roles": [
+    "ELV_treatment_operators",
+    "authorities",
+    "battery_waste_and_treatment_operators",
+    "commission",
+    "economic_operator",
+    "notified_bodies",
+    "public",
+    "purchaser",
+    "recycler",
+    "remanufacturer",
+    "repairer",
+    "repurposer",
+    "third_party_acting_on_behalf_of_purchaser",
+    "treatment_facilities_of_waste_electrical_and_electronic_equipment",
+    "vocational_training_facilities"
+  ],
+  "stats": {
+    "fields": 208,
+    "annotated": 69,
+    "unannotated": 139,
+    "roles": 15
+  },
+  "rights": {
+    "dppSchemaVersion": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "facilityId": {
+      "read": [
+        "notified_bodies",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "economicOperatorId": {
+      "read": [
+        "notified_bodies",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "selfDischargingRateSet": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "powerLimit": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "ohmicResistance": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "remainingRoundTripEfficiency": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "remainingPowerCapability": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "remainingCapacity": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "expectedLifetimeYears": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "expectedLifetimeCyclesRest": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "internalResistanceIncrease": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "internalResistance": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "powerFade": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "powerCapability": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "capacityFade": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "ratedCapacity": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "cycleLifeChargeCRate": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "roundTripEfficiencyAtHalfCycleLife": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "initialRoundTripEnergyEfficiency": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "cycleLifeReferenceTest": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "expectedLifetimeCycles": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "stateOfChargeHistogram": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "environmentalConditionHistogramSet": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "negativeEvents": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "numberOfDischargingCycles": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "numberOfChargingCycles": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "batteryStatus": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "roundTripEnergyEfficiencyFade": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "roundTripEnergyEfficiency": {
+      "read": [
+        "purchaser",
+        "third_party_acting_on_behalf_of_purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "complianceTestReportResults": {
+      "read": [
+        "notified_bodies",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "safetyMeasures": {
+      "read": [
+        "repairer",
+        "remanufacturer",
+        "repurposer",
+        "recycler",
+        "battery_waste_and_treatment_operators",
+        "vocational_training_facilities",
+        "purchaser",
+        "ELV_treatment_operators",
+        "treatment_facilities_of_waste_electrical_and_electronic_equipment",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "dismantlingInformation": {
+      "read": [
+        "repairer",
+        "remanufacturer",
+        "repurposer",
+        "recycler",
+        "battery_waste_and_treatment_operators",
+        "vocational_training_facilities",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "sparePartReplacementDetails": {
+      "read": [
+        "repairer",
+        "remanufacturer",
+        "repurposer",
+        "purchaser",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "detailedComposition": {
+      "read": [
+        "repairer",
+        "remanufacturer",
+        "repurposer",
+        "recycler",
+        "battery_waste_and_treatment_operators",
+        "vocational_training_facilities",
+        "authorities",
+        "commission"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "wasteBatteryPreventionManagementInfo": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "euDeclarationOfConformity": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "chemicalSymbol": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "separateCollectionSymbol": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "cycleLifeDischargeCRate": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "internalPackResistance": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "internalCellResistance": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "commercialWarrantyPeriod": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "notInUseTemperatureRange": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "originalPowerCapability": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "maximumVoltage": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "nominalVoltage": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "minimalVoltage": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "renewableContentShare": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "criticalRawMaterials": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "extinguishingAgent": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "hazardousSubstances": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "batteryChemistry": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "batteryCapacity": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "batteryWeight": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "manufacturingDate": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "manufacturingPlace": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "batteryIdentification": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "batteryCategory": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "manufacturerContactDetails": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "lastUpdate": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "digitalProductPassportId": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "uniqueProductIdentifier": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "granularity": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "dppStatus": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "contentSpecificationIds": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "registrantIdentity": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "manufacturerPostalAddress": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    },
+    "manufacturerIdentification": {
+      "read": [
+        "public"
+      ],
+      "write": [
+        "economic_operator"
+      ]
+    }
+  },
+  "unannotated": [
+    "selfDischargingRateSet.recordedTime",
+    "selfDischargingRateSet.selfDischargingRate",
+    "selfDischargingRateSet.selfDischargingRate[].value",
+    "selfDischargingRateSet.selfDischargingRate[].unit",
+    "powerLimit[].valueRange",
+    "powerLimit[].valueRange.unit",
+    "powerLimit[].valueRange.upperBound",
+    "powerLimit[].valueRange.lowerBound",
+    "powerLimit[].valueRange.observedCharacteristic",
+    "powerLimit[].value",
+    "powerLimit[].unit",
+    "ohmicResistance.value",
+    "ohmicResistance.unit",
+    "remainingRoundTripEfficiency.value",
+    "remainingRoundTripEfficiency.unit",
+    "remainingPowerCapability.value",
+    "remainingPowerCapability.unit",
+    "remainingCapacity.value",
+    "remainingCapacity.unit",
+    "internalResistanceIncrease.value",
+    "internalResistanceIncrease.unit",
+    "internalResistance.value",
+    "internalResistance.unit",
+    "powerFade.value",
+    "powerFade.unit",
+    "powerCapability.value",
+    "powerCapability.unit",
+    "capacityFade.value",
+    "capacityFade.unit",
+    "ratedCapacity.value",
+    "ratedCapacity.unit",
+    "cycleLifeChargeCRate.value",
+    "cycleLifeChargeCRate.unit",
+    "roundTripEfficiencyAtHalfCycleLife.value",
+    "roundTripEfficiencyAtHalfCycleLife.unit",
+    "initialRoundTripEnergyEfficiency.value",
+    "initialRoundTripEnergyEfficiency.unit",
+    "stateOfChargeHistogram[].binRangeUnit",
+    "stateOfChargeHistogram[].binValueUnit",
+    "stateOfChargeHistogram[].bin",
+    "stateOfChargeHistogram[].bin[].lowerBound",
+    "stateOfChargeHistogram[].bin[].upperBound",
+    "stateOfChargeHistogram[].bin[].binValue",
+    "environmentalConditionHistogramSet.environmentalConditionHistogram",
+    "environmentalConditionHistogramSet.environmentalConditionHistogram[].binRangeUnit",
+    "environmentalConditionHistogramSet.environmentalConditionHistogram[].binValueUnit",
+    "environmentalConditionHistogramSet.environmentalConditionHistogram[].bin",
+    "environmentalConditionHistogramSet.environmentalConditionHistogram[].bin[].lowerBound",
+    "environmentalConditionHistogramSet.environmentalConditionHistogram[].bin[].upperBound",
+    "environmentalConditionHistogramSet.environmentalConditionHistogram[].bin[].binValue",
+    "environmentalConditionHistogramSet.environmentalConditionHistogram[].observedCharacteristic",
+    "roundTripEnergyEfficiencyFade.value",
+    "roundTripEnergyEfficiencyFade.unit",
+    "roundTripEnergyEfficiency.value",
+    "roundTripEnergyEfficiency.unit",
+    "complianceTestReportResults.language",
+    "complianceTestReportResults.resourceTitle",
+    "complianceTestReportResults.url",
+    "complianceTestReportResults.contentType",
+    "safetyMeasures.language",
+    "safetyMeasures.resourceTitle",
+    "safetyMeasures.url",
+    "safetyMeasures.contentType",
+    "dismantlingInformation.language",
+    "dismantlingInformation.resourceTitle",
+    "dismantlingInformation.url",
+    "dismantlingInformation.contentType",
+    "sparePartReplacementDetails.language",
+    "sparePartReplacementDetails.resourceTitle",
+    "sparePartReplacementDetails.url",
+    "sparePartReplacementDetails.contentType",
+    "wasteBatteryPreventionManagementInfo.batterySubstancesImpact",
+    "wasteBatteryPreventionManagementInfo.batteryLabelSymbolMeaning",
+    "wasteBatteryPreventionManagementInfo.wasteBatterySafetyInstructions",
+    "wasteBatteryPreventionManagementInfo.wasteBatteryTreatmentFacilities",
+    "wasteBatteryPreventionManagementInfo.preparationForRepurposingFacilities",
+    "wasteBatteryPreventionManagementInfo.preparationForReuseFacilities",
+    "wasteBatteryPreventionManagementInfo.takeBackCollectionPoints",
+    "wasteBatteryPreventionManagementInfo.separateCollectionPoints",
+    "wasteBatteryPreventionManagementInfo.endUserRoleInSeparateCollection",
+    "wasteBatteryPreventionManagementInfo.endUserRoleInWastePrevention",
+    "euDeclarationOfConformity.language",
+    "euDeclarationOfConformity.resourceTitle",
+    "euDeclarationOfConformity.url",
+    "euDeclarationOfConformity.contentType",
+    "cycleLifeDischargeCRate.value",
+    "cycleLifeDischargeCRate.unit",
+    "internalPackResistance.value",
+    "internalPackResistance.unit",
+    "internalCellResistance.value",
+    "internalCellResistance.unit",
+    "notInUseTemperatureRange.notInUseTemperatureRangeTest",
+    "notInUseTemperatureRange.valueRange",
+    "notInUseTemperatureRange.valueRange.unit",
+    "notInUseTemperatureRange.valueRange.upperBound",
+    "notInUseTemperatureRange.valueRange.lowerBound",
+    "notInUseTemperatureRange.valueRange.observedCharacteristic",
+    "originalPowerCapability.value",
+    "originalPowerCapability.unit",
+    "maximumVoltage.valueRange",
+    "maximumVoltage.valueRange.unit",
+    "maximumVoltage.valueRange.upperBound",
+    "maximumVoltage.valueRange.lowerBound",
+    "maximumVoltage.valueRange.observedCharacteristic",
+    "maximumVoltage.value",
+    "maximumVoltage.unit",
+    "nominalVoltage.valueRange",
+    "nominalVoltage.valueRange.unit",
+    "nominalVoltage.valueRange.upperBound",
+    "nominalVoltage.valueRange.lowerBound",
+    "nominalVoltage.valueRange.observedCharacteristic",
+    "nominalVoltage.value",
+    "nominalVoltage.unit",
+    "minimalVoltage.valueRange",
+    "minimalVoltage.valueRange.unit",
+    "minimalVoltage.valueRange.upperBound",
+    "minimalVoltage.valueRange.lowerBound",
+    "minimalVoltage.valueRange.observedCharacteristic",
+    "minimalVoltage.value",
+    "minimalVoltage.unit",
+    "renewableContentShare.value",
+    "renewableContentShare.unit",
+    "batteryCapacity.value",
+    "batteryCapacity.unit",
+    "batteryWeight.value",
+    "batteryWeight.unit",
+    "manufacturingPlace.manufacturingCountry",
+    "manufacturingPlace.manufacturingRegion",
+    "manufacturingPlace.manufacturingCity",
+    "batteryIdentification.otherIdentificationElement",
+    "batteryIdentification.productNumber",
+    "batteryIdentification.serialNumber",
+    "batteryIdentification.batchNumber",
+    "batteryIdentification.modelIdentifier",
+    "manufacturerContactDetails.manufacturerWebsite",
+    "manufacturerContactDetails.manufacturerEmail",
+    "manufacturerIdentification.manufacturerName",
+    "manufacturerIdentification.manufacturerTradeName",
+    "manufacturerIdentification.manufacturerTrademark"
+  ]
+}
