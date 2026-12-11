@@ -1,0 +1,1479 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BatteryPassport",
+  "type": "object",
+  "properties": {
+    "dppSchemaVersion": {
+      "type": "string"
+    },
+    "facilityId": {
+      "type": "string",
+      "format": "uri"
+    },
+    "economicOperatorId": {
+      "type": "string",
+      "format": "uri"
+    },
+    "powerLimit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "valueRange": {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "type": "string",
+                "enum": [
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius"
+                ]
+              },
+              "upperBound": {
+                "type": "number"
+              },
+              "lowerBound": {
+                "type": "number"
+              },
+              "observedCharacteristic": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "unit",
+              "upperBound",
+              "lowerBound",
+              "observedCharacteristic"
+            ],
+            "additionalProperties": false
+          },
+          "value": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#watt"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "unit"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 20,
+      "uniqueItems": true
+    },
+    "remainingPowerCapability": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#watt"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "remainingCapacity": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ampereHour",
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#milliampereHour"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "stateOfCertifiedEnergy": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "expectedLifetimeYears": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "expectedLifetimeCyclesRest": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "internalResistanceIncrease": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "internalResistance": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ohm"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "powerFade": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "powerCapability": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#watt"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "capacityFade": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "ratedCapacity": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ampereHour",
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#milliampereHour"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "cycleLifeChargeCRate": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#reciprocalHour"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "roundTripEfficiencyAtHalfCycleLife": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "initialRoundTripEnergyEfficiency": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "capacityExhaustionThreshold": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "cycleLifeReferenceTest": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+      },
+      "minProperties": 1
+    },
+    "expectedLifetimeCycles": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "stateOfChargeHistogram": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "binRangeUnit": {
+            "type": "string",
+            "enum": [
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ampereHour",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#gram",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#hour",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#kilogram",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#milliampereHour",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ohm",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#reciprocalHour",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#volt",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#watt"
+            ]
+          },
+          "binValueUnit": {
+            "type": "string",
+            "enum": [
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ampereHour",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#gram",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#hour",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#kilogram",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#milliampereHour",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ohm",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#reciprocalHour",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#volt",
+              "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#watt"
+            ]
+          },
+          "bin": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "lowerBound": {
+                  "type": "number"
+                },
+                "upperBound": {
+                  "type": "number"
+                },
+                "binValue": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "lowerBound",
+                "upperBound",
+                "binValue"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 20
+          }
+        },
+        "required": [
+          "binRangeUnit",
+          "binValueUnit",
+          "bin"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "environmentalConditionHistogramSet": {
+      "type": "object",
+      "properties": {
+        "environmentalConditionHistogram": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "binRangeUnit": {
+                "type": "string",
+                "enum": [
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ampereHour",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#gram",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#hour",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#kilogram",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#milliampereHour",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ohm",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#reciprocalHour",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#volt",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#watt"
+                ]
+              },
+              "binValueUnit": {
+                "type": "string",
+                "enum": [
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ampereHour",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#gram",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#hour",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#kilogram",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#milliampereHour",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ohm",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#reciprocalHour",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#volt",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#watt"
+                ]
+              },
+              "bin": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "lowerBound": {
+                      "type": "number"
+                    },
+                    "upperBound": {
+                      "type": "number"
+                    },
+                    "binValue": {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  },
+                  "required": [
+                    "lowerBound",
+                    "upperBound",
+                    "binValue"
+                  ]
+                },
+                "minItems": 1,
+                "maxItems": 20
+              },
+              "observedCharacteristic": {
+                "type": "string",
+                "enum": [
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/observed-characteristic#Temperature",
+                  "https://repository.product-passport.ec.europa.eu/core/vocabs/observed-characteristic#temperature"
+                ]
+              }
+            },
+            "required": [
+              "binRangeUnit",
+              "binValueUnit",
+              "bin",
+              "observedCharacteristic"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "environmentalConditionHistogram"
+      ]
+    },
+    "negativeEvents": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+      },
+      "minProperties": 1
+    },
+    "numberOfDischargingCycles": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "maxItems": 100
+    },
+    "numberOfChargingCycles": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "maxItems": 100
+    },
+    "batteryStatus": {
+      "type": "string",
+      "enum": [
+        "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-status#original",
+        "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-status#remanufactured",
+        "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-status#repurposed",
+        "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-status#reused",
+        "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-status#waste"
+      ]
+    },
+    "roundTripEnergyEfficiencyFade": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "roundTripEnergyEfficiency": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "complianceTestReportResults": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+        },
+        "resourceTitle": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "contentType": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "contentType"
+      ],
+      "additionalProperties": false
+    },
+    "safetyMeasures": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+        },
+        "resourceTitle": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "contentType": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "contentType"
+      ],
+      "additionalProperties": false
+    },
+    "dismantlingInformation": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+        },
+        "resourceTitle": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "contentType": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "contentType"
+      ],
+      "additionalProperties": false
+    },
+    "sparePartReplacementDetails": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+        },
+        "resourceTitle": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "contentType": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "contentType"
+      ],
+      "additionalProperties": false
+    },
+    "detailedComposition": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+      },
+      "minProperties": 1
+    },
+    "wasteBatteryPreventionManagementInfo": {
+      "type": "object",
+      "properties": {
+        "batterySubstancesImpact": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+          },
+          "minProperties": 1
+        },
+        "batteryLabelSymbolMeaning": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+          },
+          "minProperties": 1
+        },
+        "wasteBatterySafetyInstructions": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+          },
+          "minProperties": 1
+        },
+        "wasteBatteryTreatmentFacilities": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+          },
+          "minProperties": 1
+        },
+        "preparationForRepurposingFacilities": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+          },
+          "minProperties": 1
+        },
+        "preparationForReuseFacilities": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+          },
+          "minProperties": 1
+        },
+        "takeBackCollectionPoints": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+          },
+          "minProperties": 1
+        },
+        "separateCollectionPoints": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+          },
+          "minProperties": 1
+        },
+        "endUserRoleInSeparateCollection": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+          },
+          "minProperties": 1
+        },
+        "endUserRoleInWastePrevention": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+          },
+          "minProperties": 1
+        }
+      },
+      "required": [
+        "batterySubstancesImpact",
+        "batteryLabelSymbolMeaning",
+        "wasteBatterySafetyInstructions",
+        "wasteBatteryTreatmentFacilities",
+        "preparationForRepurposingFacilities",
+        "preparationForReuseFacilities",
+        "takeBackCollectionPoints",
+        "separateCollectionPoints",
+        "endUserRoleInSeparateCollection",
+        "endUserRoleInWastePrevention"
+      ],
+      "additionalProperties": false
+    },
+    "euDeclarationOfConformity": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "type": "string",
+          "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+        },
+        "resourceTitle": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "contentType": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "url",
+        "contentType"
+      ],
+      "additionalProperties": false
+    },
+    "chemicalSymbol": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-chemical-symbol#cadmiumSymbol",
+          "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-chemical-symbol#leadSymbol",
+          "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-chemical-symbol#noneSymbol"
+        ]
+      },
+      "maxItems": 50,
+      "uniqueItems": true
+    },
+    "separateCollectionSymbol": {
+      "type": "boolean",
+      "const": true
+    },
+    "cycleLifeDischargeCRate": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#reciprocalHour"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "internalPackResistance": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ohm"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "internalCellResistance": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ohm"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "commercialWarrantyPeriod": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "notInUseTemperatureRange": {
+      "type": "object",
+      "properties": {
+        "notInUseTemperatureRangeTest": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+          },
+          "minProperties": 1
+        },
+        "valueRange": {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius"
+              ]
+            },
+            "upperBound": {
+              "type": "number"
+            },
+            "lowerBound": {
+              "type": "number"
+            },
+            "observedCharacteristic": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "unit",
+            "upperBound",
+            "lowerBound",
+            "observedCharacteristic"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "notInUseTemperatureRangeTest",
+        "valueRange"
+      ],
+      "additionalProperties": false
+    },
+    "originalPowerCapability": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#watt"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "maximumVoltage": {
+      "type": "object",
+      "properties": {
+        "valueRange": {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius"
+              ]
+            },
+            "upperBound": {
+              "type": "number"
+            },
+            "lowerBound": {
+              "type": "number"
+            },
+            "observedCharacteristic": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "unit",
+            "upperBound",
+            "lowerBound",
+            "observedCharacteristic"
+          ],
+          "additionalProperties": false
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#volt"
+          ]
+        }
+      },
+      "required": [
+        "valueRange",
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "nominalVoltage": {
+      "type": "object",
+      "properties": {
+        "valueRange": {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius"
+              ]
+            },
+            "upperBound": {
+              "type": "number"
+            },
+            "lowerBound": {
+              "type": "number"
+            },
+            "observedCharacteristic": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "unit",
+            "upperBound",
+            "lowerBound",
+            "observedCharacteristic"
+          ],
+          "additionalProperties": false
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#volt"
+          ]
+        }
+      },
+      "required": [
+        "valueRange",
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "minimalVoltage": {
+      "type": "object",
+      "properties": {
+        "valueRange": {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#degreeCelsius"
+              ]
+            },
+            "upperBound": {
+              "type": "number"
+            },
+            "lowerBound": {
+              "type": "number"
+            },
+            "observedCharacteristic": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "required": [
+            "unit",
+            "upperBound",
+            "lowerBound",
+            "observedCharacteristic"
+          ],
+          "additionalProperties": false
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#volt"
+          ]
+        }
+      },
+      "required": [
+        "valueRange",
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "renewableContentShare": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#percent"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "criticalRawMaterials": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#antimony",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#arsenic",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#bauxiteAluminaAluminium",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#baryte",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#beryllium",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#bismuth",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#boron",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#cobalt",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#cokingCoal",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#copper",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#feldspar",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#fluorspar",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#gallium",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#germanium",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#graphite",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#hafnium",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#heavyRareEarthElements",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#helium",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#lightRareEarthElements",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#lithium",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#magnesium",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#manganese",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#nickelBatteryGrade",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#niobium",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#none",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#phosphateRock",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#phosphorus",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#platinumGroupMetals",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#scandium",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#siliconMetal",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#strontium",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#tantalum",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#titaniumMetal",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#tungsten",
+          "https://repository.product-passport.ec.europa.eu/core/vocabs/critical-raw-material#vanadium"
+        ]
+      },
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "extinguishingAgent": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Za-z]{2}-[A-Za-z]{2}$"
+      },
+      "minProperties": 1
+    },
+    "hazardousSubstances": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 100,
+      "uniqueItems": true
+    },
+    "batteryChemistry": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-chemistry#leadAcid",
+          "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-chemistry#lithiumIonLCO",
+          "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-chemistry#lithiumIonLFP",
+          "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-chemistry#lithiumIonLMO",
+          "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-chemistry#lithiumIonNCA",
+          "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-chemistry#lithiumIonNMC",
+          "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-chemistry#lithiumMetal",
+          "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-chemistry#nickelCadmium",
+          "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-chemistry#nickelMetalHydride",
+          "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-chemistry#sodiumIon"
+        ]
+      },
+      "maxItems": 10,
+      "uniqueItems": true
+    },
+    "batteryCapacity": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#ampereHour",
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#milliampereHour"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "batteryWeight": {
+      "type": "object",
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#gram",
+            "https://repository.product-passport.ec.europa.eu/core/vocabs/measurement-unit#kilogram"
+          ]
+        }
+      },
+      "required": [
+        "value",
+        "unit"
+      ],
+      "additionalProperties": false
+    },
+    "manufacturingDate": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}$",
+      "minLength": 1
+    },
+    "manufacturingPlace": {
+      "type": "object",
+      "properties": {
+        "manufacturingCountry": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "minLength": 1
+        },
+        "manufacturingRegion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manufacturingCity": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "manufacturingCountry"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "manufacturingCity"
+          ]
+        },
+        {
+          "required": [
+            "manufacturingRegion"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "batteryIdentification": {
+      "type": "object",
+      "properties": {
+        "otherIdentificationElement": {
+          "type": "string",
+          "minLength": 1
+        },
+        "productNumber": {
+          "type": "string",
+          "minLength": 1
+        },
+        "serialNumber": {
+          "type": "string",
+          "minLength": 1
+        },
+        "batchNumber": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modelIdentifier": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "modelIdentifier",
+            "batchNumber"
+          ]
+        },
+        {
+          "required": [
+            "serialNumber"
+          ]
+        },
+        {
+          "required": [
+            "productNumber"
+          ]
+        },
+        {
+          "required": [
+            "otherIdentificationElement"
+          ]
+        }
+      ],
+      "dependentRequired": {
+        "modelIdentifier": [
+          "batchNumber"
+        ],
+        "batchNumber": [
+          "modelIdentifier"
+        ]
+      },
+      "additionalProperties": false
+    },
+    "batteryCategory": {
+      "type": "string",
+      "enum": [
+        "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-category#electricVehicleBattery",
+        "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-category#industrialBattery",
+        "https://repository.product-passport.ec.europa.eu/product/batteries/vocabs/battery-category#lightMeansOfTransportBattery"
+      ]
+    },
+    "manufacturerContactDetails": {
+      "type": "object",
+      "properties": {
+        "manufacturerWebsite": {
+          "type": "string",
+          "format": "uri",
+          "minLength": 1
+        },
+        "manufacturerEmail": {
+          "type": "string",
+          "format": "uri",
+          "minLength": 1
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "manufacturerWebsite"
+          ]
+        },
+        {
+          "required": [
+            "manufacturerEmail"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "lastUpdate": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "digitalProductPassportId": {
+      "type": "string"
+    },
+    "uniqueProductIdentifier": {
+      "type": "string"
+    },
+    "granularity": {
+      "type": "string",
+      "enum": [
+        "https://repository.product-passport.ec.europa.eu/core/vocabs/granularity-level#item"
+      ]
+    },
+    "dppStatus": {
+      "type": "string",
+      "enum": [
+        "https://repository.product-passport.ec.europa.eu/core/vocabs/instance-status#active",
+        "https://repository.product-passport.ec.europa.eu/core/vocabs/instance-status#archived",
+        "https://repository.product-passport.ec.europa.eu/core/vocabs/instance-status#inactive",
+        "https://repository.product-passport.ec.europa.eu/core/vocabs/instance-status#invalid",
+        "https://repository.product-passport.ec.europa.eu/core/vocabs/instance-status#marked-for-deletion"
+      ]
+    },
+    "contentSpecificationIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https://repository\\.product-passport\\.ec\\.europa\\.eu/(core|product/[a-z0-9-]+(/subgroup/[a-z0-9-]+)?)/\\d+\\.\\d+\\.\\d+$"
+      },
+      "minItems": 1,
+      "maxItems": 20,
+      "uniqueItems": true
+    },
+    "registrantIdentity": {
+      "type": "string",
+      "minLength": 1
+    },
+    "manufacturerPostalAddress": {
+      "type": "string"
+    },
+    "manufacturerIdentification": {
+      "type": "object",
+      "properties": {
+        "manufacturerName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manufacturerTradeName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manufacturerTrademark": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "manufacturerName"
+          ]
+        },
+        {
+          "required": [
+            "manufacturerTradeName"
+          ]
+        },
+        {
+          "required": [
+            "manufacturerTrademark"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "powerLimit",
+    "stateOfCertifiedEnergy",
+    "expectedLifetimeYears",
+    "expectedLifetimeCyclesRest",
+    "internalResistanceIncrease",
+    "internalResistance",
+    "powerFade",
+    "powerCapability",
+    "capacityFade",
+    "ratedCapacity",
+    "cycleLifeChargeCRate",
+    "roundTripEfficiencyAtHalfCycleLife",
+    "initialRoundTripEnergyEfficiency",
+    "capacityExhaustionThreshold",
+    "cycleLifeReferenceTest",
+    "expectedLifetimeCycles",
+    "stateOfChargeHistogram",
+    "environmentalConditionHistogramSet",
+    "negativeEvents",
+    "numberOfDischargingCycles",
+    "numberOfChargingCycles",
+    "batteryStatus",
+    "complianceTestReportResults",
+    "safetyMeasures",
+    "dismantlingInformation",
+    "sparePartReplacementDetails",
+    "detailedComposition",
+    "wasteBatteryPreventionManagementInfo",
+    "euDeclarationOfConformity",
+    "separateCollectionSymbol",
+    "internalPackResistance",
+    "internalCellResistance",
+    "notInUseTemperatureRange",
+    "originalPowerCapability",
+    "maximumVoltage",
+    "nominalVoltage",
+    "minimalVoltage",
+    "renewableContentShare",
+    "criticalRawMaterials",
+    "extinguishingAgent",
+    "hazardousSubstances",
+    "batteryChemistry",
+    "batteryCapacity",
+    "batteryWeight",
+    "manufacturingDate",
+    "manufacturingPlace",
+    "batteryIdentification",
+    "batteryCategory",
+    "lastUpdate",
+    "digitalProductPassportId",
+    "uniqueProductIdentifier",
+    "granularity",
+    "dppStatus",
+    "contentSpecificationIds",
+    "registrantIdentity",
+    "manufacturerPostalAddress",
+    "manufacturerIdentification"
+  ]
+}

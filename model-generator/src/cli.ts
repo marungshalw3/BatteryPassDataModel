@@ -71,21 +71,21 @@ function main(): void {
 
   const zod = `${banner}import { z } from 'zod';
 
-export const ${constName} = ${toZod(node, 1)};
+export const ${constName} = ${toZod(node, 1, { openRoot: true })};
 
 export type ${name} = z.infer<typeof ${constName}>;
 `;
 
   const mongoose = `${banner}import { Schema, model, type InferSchemaType } from 'mongoose';
 
-export const ${constName} = new Schema(${toMongoose(node, 1)}, { timestamps: true });
+export const ${constName} = new Schema(${toMongoose(node, 1)}, { timestamps: true${node.closed ? '' : ', strict: false'} });
 
 export type ${name}Doc = InferSchemaType<typeof ${constName}>;
 export const ${name} = model('${name}', ${constName});
 `;
 
   const jsonSchema = JSON.stringify(
-    { $schema: 'http://json-schema.org/draft-07/schema#', title: name, ...toJsonSchema(node) },
+    { $schema: schema.$schema ?? 'http://json-schema.org/draft-07/schema#', title: name, ...toJsonSchema(node) },
     null, 2,
   ) + '\n';
 
